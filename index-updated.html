@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة العلوم التفاعلية - ثالث متوسط</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0369a1;
+            --primary-mid: #0284c7;
+            --primary-light: #e0f2fe;
+            --secondary: #059669;
+            --secondary-light: #d1fae5;
+            --bg: #eef2f6;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #475569;
+            --border: #cbd5e1;
+            --danger: #dc2626;
+            --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+        }
+        * { box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
+        body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.65; }
+
+        header {
+            background: linear-gradient(120deg, #0c4a6e 0%, #0369a1 50%, #0284c7 100%);
+            color: white; padding: 16px 26px; display: flex; justify-content: space-between;
+            align-items: center; flex-wrap: wrap; gap: 12px; box-shadow: 0 4px 16px rgba(12, 74, 110, 0.22);
+        }
+        .logo { font-size: 1.38rem; font-weight: 800; }
+        .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .user-badge {
+            background: rgba(255,255,255,0.16); padding: 6px 14px; border-radius: 999px;
+            display: flex; align-items: center; gap: 10px; font-size: 0.9rem; border: 1px solid rgba(255,255,255,0.22);
+        }
+        .btn-logout {
+            background: #dc2626; color: white; border: none; padding: 4px 12px;
+            border-radius: 999px; cursor: pointer; font-size: 0.8rem; font-weight: 700;
+        }
+        .btn-admin-top {
+            background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.45);
+            padding: 6px 14px; border-radius: 999px; cursor: pointer; font-size: 0.85rem; font-weight: 700;
+        }
+        .btn-admin-top:hover { background: rgba(255,255,255,0.25); }
+
+        nav {
+            background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px);
+            padding: 10px 14px; display: flex; justify-content: center;
+            gap: 6px; flex-wrap: wrap; border-bottom: 1px solid var(--border);
+            position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        }
+        .nav-btn {
+            background: transparent; border: none; padding: 8px 13px; border-radius: 11px;
+            font-size: 0.92rem; font-weight: 700; color: var(--muted); cursor: pointer; transition: 0.2s;
+        }
+        .nav-btn.active, .nav-btn:hover { background: var(--primary-light); color: var(--primary); }
+
+        .container { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
+        .card {
+            background: var(--card); border-radius: 18px; padding: 24px; margin-bottom: 20px;
+            box-shadow: var(--shadow); border: 1px solid #e2e8f0;
+        }
+        .hero {
+            text-align: center; padding: 38px 24px;
+            background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 55%, #fefce8 100%);
+            border-radius: 24px; margin-bottom: 24px; border: 1px solid #bae6fd; box-shadow: var(--shadow);
+        }
+        .hero h1 { color: #0c4a6e; margin: 0 0 12px; font-size: 1.95rem; font-weight: 800; }
+        .stats-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 14px; margin-bottom: 22px;
+        }
+        .stat-box {
+            background: white; border: 1px solid #e2e8f0; border-radius: 16px;
+            padding: 18px; text-align: center; box-shadow: 0 3px 10px rgba(15,23,42,0.03);
+        }
+        .stat-num { font-size: 1.8rem; font-weight: 800; color: var(--primary); }
+        .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+        .feature-card {
+            background: white; padding: 20px; border-radius: 16px; text-align: right;
+            border: 1px solid #e2e8f0; cursor: pointer; transition: 0.2s;
+        }
+        .feature-card:hover { transform: translateY(-3px); border-color: var(--primary-mid); }
+        .feature-card h3 { margin: 0 0 6px; color: #0c4a6e; font-size: 1.08rem; }
+
+        .badge-q {
+            display: inline-block; background: var(--primary-light); color: #0c4a6e;
+            padding: 3px 11px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+        }
+        .badge-empty {
+            display: inline-block; background: #f1f5f9; color: var(--muted);
+            padding: 3px 11px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+        }
+
+        .btn {
+            background: var(--primary); color: white; border: none; padding: 10px 18px;
+            border-radius: 11px; font-weight: 700; cursor: pointer; font-size: 0.92rem; transition: 0.2s;
+        }
+        .btn:hover { background: #0c4a6e; }
+        .btn-success { background: var(--secondary); }
+        .btn-success:hover { background: #047857; }
+        .btn-danger { background: var(--danger); }
+        .btn-danger:hover { background: #b91c1c; }
+        .btn-outline { background: white; border: 1.5px solid var(--primary); color: var(--primary); }
+        .btn-outline:hover { background: #f0f9ff; }
+        .btn-sm { padding: 7px 13px; font-size: 0.84rem; }
+
+        input, textarea, select {
+            width: 100%; padding: 10px 12px; margin: 6px 0 14px; border: 1px solid var(--border);
+            border-radius: 10px; font-size: 0.95rem; background: #fff;
+        }
+        input:focus, textarea:focus, select:focus { outline: none; border-color: var(--primary-mid); }
+
+        .option-label {
+            display: block; padding: 11px 15px; margin: 7px 0; border: 1.5px solid #e2e8f0;
+            border-radius: 12px; cursor: pointer; transition: 0.15s; background: #fafcff;
+        }
+        .option-label:hover { background: #f1f5f9; border-color: #94a3b8; }
+        .correct-ans { background: #dcfce7 !important; border-color: #16a34a !important; color: #14532d; font-weight: 700; }
+        .wrong-ans { background: #fee2e2 !important; border-color: #dc2626 !important; color: #7f1d1d; }
+        .feedback-box {
+            background: #eff6ff; border-right: 4px solid var(--primary-mid); padding: 10px 14px;
+            margin-top: 8px; border-radius: 8px; font-size: 0.9rem; color: #1e3a8a;
+        }
+
+        .lab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+        .lab-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 18px; }
+        .lab-box h4 { margin: 0 0 8px; color: #0c4a6e; }
+        .result-pill {
+            background: var(--secondary-light); color: #065f46; padding: 10px 14px;
+            border-radius: 10px; font-weight: 700; margin-top: 10px;
+        }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+        th, td { padding: 12px; text-align: right; border-bottom: 1px solid #e2e8f0; }
+        th { background: #f8fafc; color: #0c4a6e; font-weight: 800; }
+
+        .modal {
+            position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); display: flex;
+            align-items: center; justify-content: center; z-index: 100; padding: 16px;
+        }
+        .modal-content { background: white; padding: 26px; border-radius: 18px; max-width: 440px; width: 100%; }
+        .hidden { display: none !important; }
+        footer { text-align: center; padding: 24px; color: var(--muted); font-size: 0.86rem; margin-top: 36px; }
+
+        .periodic-grid{display:grid;grid-template-columns:repeat(18,minmax(42px,1fr));gap:5px;overflow-x:auto;padding:6px 2px 14px;direction:ltr}
+        .element-tile{min-width:42px;min-height:68px;border:1px solid #cbd5e1;border-radius:9px;padding:5px 2px;background:#fff;cursor:pointer;text-align:center;transition:.15s;color:#0f172a}
+        .element-tile:hover{transform:translateY(-3px);box-shadow:0 5px 12px #0f172a18;border-color:#0284c7}
+        .element-tile .anum{display:block;font-size:.62rem;color:#64748b;text-align:left;direction:ltr;padding-left:3px}
+        .element-tile .sym{display:block;font-size:1.2rem;font-weight:800;line-height:1.25}
+        .element-tile .ename{display:block;font-size:.58rem;line-height:1.2;direction:rtl;overflow-wrap:anywhere}
+        .cat-alkali{background:#fee2e2}.cat-alkaline{background:#ffedd5}.cat-transition{background:#fef3c7}.cat-post{background:#dbeafe}.cat-metalloid{background:#dcfce7}.cat-nonmetal{background:#e0f2fe}.cat-halogen{background:#ede9fe}.cat-noble{background:#fce7f3}.cat-lanthanide{background:#f3e8ff}.cat-actinide{background:#fae8ff}.cat-unknown{background:#f1f5f9}
+        .periodic-legend{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.legend-item{display:flex;align-items:center;gap:5px;font-size:.82rem;color:#334155}.legend-dot{width:13px;height:13px;border:1px solid #cbd5e1;border-radius:4px;display:inline-block}
+        .element-modal{position:fixed;inset:0;background:#0f172a99;z-index:150;display:flex;align-items:center;justify-content:center;padding:14px}.element-panel{background:#fff;width:min(760px,100%);max-height:90vh;overflow:auto;border-radius:18px;padding:22px;box-shadow:0 20px 60px #0003}.element-panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.element-big-symbol{font-size:2.6rem;font-weight:800;color:#0369a1;min-width:76px;text-align:center;background:#e0f2fe;border-radius:14px;padding:8px}
+        @media(max-width:700px){.periodic-grid{grid-template-columns:repeat(9,minmax(42px,1fr))}.element-tile{min-height:64px}.element-panel{padding:16px}}
+    </style>
+</head>
+<body>
+
+<div id="loginModal" class="modal">
+    <div class="modal-content">
+        <h2 style="margin-top:0; color:#0c4a6e;">دخول الطلاب</h2>
+        <p style="color:var(--muted); font-size:0.9rem; margin-top:0;">أدخل كودك لحفظ نقاطك وسجلك، أو تصفح المنصة كزائر مباشرة.</p>
+        <input type="text" id="studentCodeInput" placeholder="أدخل كود الطالب (مثال: S101)">
+        <input type="text" id="studentNameInput" placeholder="اسم الطالب (مطلوب للكود الجديد فقط)">
+        <button class="btn" style="width:100%; margin-bottom:10px;" onclick="loginStudent()">دخول المنصة</button>
+        <div style="display:flex; gap:10px;">
+            <button class="btn btn-outline" style="flex:1;" onclick="browseAsGuest()">تصفح كزائر</button>
+            <button class="btn btn-outline" style="flex:1;" onclick="closeLoginAndOpenAdmin()">دخول الإدارة</button>
+        </div>
+    </div>
+</div>
+
+<div id="teacherModal" class="modal hidden">
+    <div class="modal-content">
+        <h3 style="margin-top:0; color:#0c4a6e;">دخول الإدارة</h3>
+        <input type="password" id="teacherPassInput" placeholder="أدخل رمز الإدارة">
+        <div style="display:flex; gap:10px;">
+            <button class="btn" style="flex:1;" onclick="loginTeacher()">تأكيد الدخول</button>
+            <button class="btn btn-outline" style="flex:1;" onclick="closeTeacherModal()">إلغاء</button>
+        </div>
+    </div>
+</div>
+
+<header>
+    <div class="logo">منصة العلوم التفاعلية | ثالث متوسط</div>
+    <div class="header-actions">
+        <button class="btn-admin-top" onclick="openTeacherModal()">دخول الإدارة</button>
+        <div class="user-badge">
+            <span id="userDisplay">زائر</span>
+            <span id="pointsDisplay" style="background:#059669; padding:2px 9px; border-radius:999px; font-weight:700;">0 نقطة</span>
+            <button class="btn-logout" onclick="logout()">تبديل الحساب</button>
+        </div>
+    </div>
+</header>
+
+<nav>
+    <button class="nav-btn active" onclick="showTab('home', this)">الرئيسية</button>
+    <button class="nav-btn" onclick="showTab('curriculum', this)">المنهج (12 فصلاً)</button>
+    <button class="nav-btn" onclick="showTab('activities', this)">النشاطات الإثرائية</button>
+    <button class="nav-btn" onclick="showTab('nafes', this)">نافس</button>
+    <button class="nav-btn" onclick="showTab('challenge', this)">تحدي اليوم</button>
+    <button class="nav-btn" onclick="showTab('glossary', this)">المصطلحات والرموز</button>
+    <button class="nav-btn" onclick="showTab('periodic', this)">الجدول الدوري</button>
+    <button class="nav-btn" onclick="showTab('review', this)">مراجعة الاختبار</button>
+    <button class="nav-btn" onclick="showTab('lab', this)">مكتبة القوانين</button>
+    <button class="nav-btn" onclick="showTab('progress', this)">سجل الإنجاز</button>
+    <button class="nav-btn" onclick="showTab('leaderboard', this)">لوحة الصدارة</button>
+</nav>
+
+<div class="container">
+    <div id="adminBar" class="card hidden" style="padding:14px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:#f0f9ff; border-color:#bae6fd;">
+        <strong style="color:#0c4a6e;">لوحة أدوات الإدارة</strong>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-sm btn-outline" onclick="exportBackup()">تصدير نسخة احتياطية</button>
+            <label class="btn btn-sm btn-outline" style="margin:0; cursor:pointer;">
+                استيراد نسخة احتياطية
+                <input type="file" accept=".json" style="display:none;" onchange="importBackup(event)">
+            </label>
+            <button class="btn btn-sm btn-danger" onclick="resetDefaultData()">استعادة الافتراضي</button>
+        </div>
+    </div>
+
+    <div id="tab-home">
+        <div class="hero">
+            <h1>مرحباً بك في منصة العلوم للصف الثالث المتوسط</h1>
+            <p style="max-width:700px; margin:0 auto 22px; color:#1e293b;">
+                منصة تعليمية متكاملة تضم 12 فصلاً دراسياً، ونشاط «كيف تنتقل الطاقة؟»، وتدريبات نافس، وتحدي اليوم، وبنك المصطلحات، ومراجعة ما قبل الاختبار، ومكتبة القوانين، وسجل الإنجاز.
+            </p>
+            <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+                <button class="btn" onclick="showTab('curriculum', document.querySelectorAll('.nav-btn')[1])">فصول المنهج</button>
+                <button class="btn btn-success" onclick="showTab('review', document.querySelectorAll('.nav-btn')[6])">مراجعة ما قبل الاختبار</button>
+                <button class="btn btn-outline" onclick="showTab('lab', document.querySelectorAll('.nav-btn')[7])">مكتبة القوانين</button>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-num" id="statChapters">0</div>
+                <div style="color:var(--muted);">فصول المنهج</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-num" id="statActivities">0</div>
+                <div style="color:var(--muted);">النشاطات الإثرائية</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-num" id="statNafes">0</div>
+                <div style="color:var(--muted);">تدريبات نافس</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-num" id="statQuestions">0</div>
+                <div style="color:var(--muted);">إجمالي الأسئلة التدريبية</div>
+            </div>
+        </div>
+
+        <div class="grid-cards">
+            <div class="feature-card" onclick="showTab('glossary', document.querySelectorAll('.nav-btn')[5])">
+                <h3>بنك المصطلحات والرموز</h3>
+                <p style="color:var(--muted); margin:0;">مفاهيم علمية ووحدات قياس دولية مع بحث سريع.</p>
+            </div>
+            <div class="feature-card" onclick="showTab('review', document.querySelectorAll('.nav-btn')[6])">
+                <h3>مراجعة ما قبل الاختبار</h3>
+                <p style="color:var(--muted); margin:0;">ملخصات مركزة لأهم الفروق والقوانين في المنهج.</p>
+            </div>
+            <div class="feature-card" onclick="showTab('lab', document.querySelectorAll('.nav-btn')[7])">
+                <h3>مكتبة القوانين</h3>
+                <p style="color:var(--muted); margin:0;">حاسبات للسرعة، الكثافة، الزخم، القوة، الوزن، أوم، والقدرة.</p>
+            </div>
+            <div class="feature-card" onclick="showTab('progress', document.querySelectorAll('.nav-btn')[8])">
+                <h3>سجل الإنجاز</h3>
+                <p style="color:var(--muted); margin:0;">متابعة عدد اختباراتك ونسب إتقانك ونقاطك.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="tab-content" class="hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+            <h2 id="sectionTitle" style="margin:0; color:#0c4a6e;">القسم</h2>
+            <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                <input type="text" id="searchInput" placeholder="ابحث بعنوان الفصل أو النشاط..." oninput="renderLessons()" style="width:240px; margin:0;">
+                <button id="addLessonBtn" class="btn btn-success hidden" onclick="toggleAddLessonForm()">+ إضافة فصل أو درس</button>
+            </div>
+        </div>
+
+        <div id="addLessonForm" class="card hidden">
+            <h3 style="margin-top:0;">إضافة عنصر جديد</h3>
+            <input type="text" id="newLessonTitle" placeholder="العنوان">
+            <textarea id="newLessonDesc" rows="3" placeholder="نبذة أو ملخص المحتوى"></textarea>
+            <button class="btn" onclick="saveNewLesson()">حفظ العنصر</button>
+        </div>
+
+        <div id="lessonsList"></div>
+    </div>
+
+    <div id="tab-challenge" class="hidden">
+        <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                <div>
+                    <h2 style="margin:0; color:#0c4a6e;">تحدي اليوم (10 أسئلة متنوعة)</h2>
+                    <p style="color:var(--muted); margin:4px 0 0;">اختبر معلوماتك عبر أسئلة منتقاة من فصول ثالث متوسط ونشاط الطاقة.</p>
+                </div>
+                <button class="btn btn-success" onclick="buildDailyChallenge()">توليد تحدي جديد</button>
+            </div>
+            <div id="challengeBox" style="margin-top:20px;"></div>
+        </div>
+    </div>
+
+    <div id="tab-glossary" class="hidden">
+        <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                <h2 style="margin:0; color:#0c4a6e;">بنك المصطلحات والرموز العلمية</h2>
+                <input type="text" id="glossarySearch" placeholder="ابحث عن مصطلح أو رمز أو وحدة..." oninput="renderGlossary()" style="width:260px; margin:0;">
+            </div>
+            <div id="glossaryList" class="lab-grid" style="margin-top:18px;"></div>
+        </div>
+    </div>
+
+    <div id="tab-periodic" class="hidden">
+        <div class="card">
+            <h2 style="margin:0 0 6px;color:#0c4a6e;">الجدول الدوري للعناصر</h2>
+            <p style="color:var(--muted);margin:0;">اضغط على أي عنصر لعرض نبذة سريعة عنه، ثم اختر «معلومات أعمق» لقراءة ملخص موسوعي داخل المنصة.</p>
+            <input id="elementSearch" type="search" placeholder="ابحث باسم العنصر أو رمزه أو رقمه الذري..." oninput="renderPeriodicTable()" style="max-width:420px;margin-top:14px;">
+            <div class="periodic-legend">
+                <span class="legend-item"><i class="legend-dot cat-alkali"></i> فلزات قلوية</span><span class="legend-item"><i class="legend-dot cat-alkaline"></i> قلوية ترابية</span><span class="legend-item"><i class="legend-dot cat-transition"></i> انتقالية</span><span class="legend-item"><i class="legend-dot cat-post"></i> فلزات أخرى</span><span class="legend-item"><i class="legend-dot cat-metalloid"></i> أشباه فلزات</span><span class="legend-item"><i class="legend-dot cat-nonmetal"></i> لافلزات</span><span class="legend-item"><i class="legend-dot cat-halogen"></i> هالوجينات</span><span class="legend-item"><i class="legend-dot cat-noble"></i> غازات نبيلة</span></div>
+            <div id="periodicGrid" class="periodic-grid"></div>
+            <p style="font-size:.82rem;color:var(--muted);margin:6px 0 0;">ملاحظة: ترتيب العناصر هنا حسب العدد الذري، والألوان توضّح عائلاتها الكيميائية.</p>
+        </div>
+    </div>
+
+    <div id="elementInfoModal" class="element-modal hidden" onclick="if(event.target===this)closeElementInfo()">
+      <div class="element-panel" role="dialog" aria-modal="true" aria-labelledby="elementModalTitle">
+        <div class="element-panel-head"><div><h2 id="elementModalTitle" style="margin:0;color:#0c4a6e;"></h2><div id="elementModalSubtitle" style="color:var(--muted);"></div></div><div id="elementModalSymbol" class="element-big-symbol"></div></div>
+        <div id="elementQuickInfo" class="lab-grid" style="margin-top:18px;"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px"><button class="btn" onclick="loadDeepElementInfo()">معلومات أعمق</button><button class="btn btn-outline" onclick="closeElementInfo()">إغلاق</button></div>
+        <div id="elementDeepInfo" class="lab-box hidden" style="margin-top:16px"><p>جارٍ تحميل المعلومات...</p></div>
+      </div>
+    </div>
+
+    <div id="tab-review" class="hidden">
+        <div class="card">
+            <h2 style="margin:0 0 8px; color:#0c4a6e;">مراجعة ما قبل الاختبار</h2>
+            <p style="color:var(--muted); margin:0 0 18px;">نقاط مركّزة تساعدك على التمييز بين المفاهيم المتشابهة واسترجاع الأفكار الأساسية.</p>
+            <div class="lab-grid">
+                <div class="lab-box">
+                    <h4>المتغير المستقل والمتغير التابع</h4>
+                    <p style="margin:0; font-size:0.92rem; color:var(--muted);">المستقل هو الذي نغيّره عمداً، والتابع هو الذي يُقاس ونتابع تغيره نتيجة ذلك، بينما تبقى الثوابت دون تغيير.</p>
+                </div>
+                <div class="lab-box">
+                    <h4>الانقسام المتساوي والمنصف</h4>
+                    <p style="margin:0; font-size:0.92rem; color:var(--muted);">الانقسام المتساوي ينتج خليتين متماثلتين بنفس العدد الكروموسومي، بينما المنصف ينتج 4 أمشاج بنصف العدد الكروموسومي.</p>
+                </div>
+                <div class="lab-box">
+                    <h4>الروابط الأيونية والتساهمية والفلزية</h4>
+                    <p style="margin:0; font-size:0.92rem; color:var(--muted);">الأيونية تنشأ بتجاذب الأيونات المتخالفة، والتساهمية بمشاركة الإلكترونات، والفلزية بتجاذب الأيونات الموجبة مع بحر الإلكترونات.</p>
+                </div>
+                <div class="lab-box">
+                    <h4>طرق انتقال الحرارة</h4>
+                    <p style="margin:0; font-size:0.92rem; color:var(--muted);">التوصيل غالباً في المواد الصلبة، والحمل في السوائل والغازات بسبب اختلاف الكثافة، والإشعاع ينتقل حتى في الفراغ.</p>
+                </div>
+                <div class="lab-box">
+                    <h4>قوانين نيوتن الثلاثة</h4>
+                    <p style="margin:0; font-size:0.92rem; color:var(--muted);">الأول: القصور الذاتي. الثاني: $F = m \times a$. الثالث: لكل فعل رد فعل مساوٍ في المقدار ومضاد في الاتجاه.</p>
+                </div>
+                <div class="lab-box">
+                    <h4>التوالي والتوازي في الدوائر</h4>
+                    <p style="margin:0; font-size:0.92rem; color:var(--muted);">في التوالي مسار واحد للتيار، وفي التوازي مسارات متعددة تسمح باستمرار عمل الفروع الأخرى عند انقطاع فرع.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="tab-lab" class="hidden">
+        <div class="card">
+            <h2 style="margin-top:0; color:#0c4a6e;">مكتبة القوانين والحاسبات العلمية</h2>
+            <p style="color:var(--muted); margin-top:0;">احسب القيم الفيزيائية والكهربائية مباشرة باستخدام قوانين المنهج.</p>
+            <div class="lab-grid">
+                <div class="lab-box">
+                    <h4>1. السرعة المتوسطة ($v = d / t$)</h4>
+                    <input type="number" id="distInput" placeholder="المسافة d (متر)" step="any">
+                    <input type="number" id="timeInput" placeholder="الزمن t (ثانية)" step="any">
+                    <button class="btn btn-sm" onclick="calcSpeed()">احسب السرعة</button>
+                    <div id="speedResult" class="result-pill hidden"></div>
+                </div>
+
+                <div class="lab-box">
+                    <h4>2. الكثافة ($\rho = m / V$)</h4>
+                    <input type="number" id="massInput" placeholder="الكتلة m (جم)" step="any">
+                    <input type="number" id="volInput" placeholder="الحجم V (سم³)" step="any">
+                    <button class="btn btn-sm" onclick="calcDensity()">احسب الكثافة</button>
+                    <div id="densityResult" class="result-pill hidden"></div>
+                </div>
+
+                <div class="lab-box">
+                    <h4>3. الزخم الخطي ($p = m \times v$)</h4>
+                    <input type="number" id="momMassInput" placeholder="الكتلة m (كجم)" step="any">
+                    <input type="number" id="momVelInput" placeholder="السرعة v (م/ث)" step="any">
+                    <button class="btn btn-sm" onclick="calcMomentum()">احسب الزخم</button>
+                    <div id="momentumResult" class="result-pill hidden"></div>
+                </div>
+
+                <div class="lab-box">
+                    <h4>4. قانون نيوتن الثاني ($F = m \times a$)</h4>
+                    <input type="number" id="forceMassInput" placeholder="الكتلة m (كجم)" step="any">
+                    <input type="number" id="forceAccInput" placeholder="التسارع a (م/ث²)" step="any">
+                    <button class="btn btn-sm" onclick="calcForce()">احسب القوة</button>
+                    <div id="forceResult" class="result-pill hidden"></div>
+                </div>
+
+                <div class="lab-box">
+                    <h4>5. الوزن ($W = m \times g$)</h4>
+                    <input type="number" id="weightMassInput" placeholder="الكتلة m (كجم)" step="any">
+                    <input type="number" id="gravityInput" placeholder="تسارع الجاذبية g (الافتراضي 9.8 م/ث²)" value="9.8" step="any">
+                    <button class="btn btn-sm" onclick="calcWeight()">احسب الوزن</button>
+                    <div id="weightResult" class="result-pill hidden"></div>
+                </div>
+
+                <div class="lab-box">
+                    <h4>6. قانون أوم ($V = I \times R$)</h4>
+                    <input type="number" id="ohmCurrInput" placeholder="التيار I (أمبير)" step="any">
+                    <input type="number" id="ohmResInput" placeholder="المقاومة R (أوم)" step="any">
+                    <button class="btn btn-sm" onclick="calcVoltage()">احسب فرق الجهد</button>
+                    <div id="voltageResult" class="result-pill hidden"></div>
+                </div>
+
+                <div class="lab-box">
+                    <h4>7. القدرة الكهربائية ($P = V \times I$)</h4>
+                    <input type="number" id="powVoltInput" placeholder="فرق الجهد V (فولت)" step="any">
+                    <input type="number" id="powCurrInput" placeholder="التيار I (أمبير)" step="any">
+                    <button class="btn btn-sm" onclick="calcPower()">احسب القدرة</button>
+                    <div id="powerResult" class="result-pill hidden"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="tab-progress" class="hidden">
+        <div class="card">
+            <h2 style="margin-top:0; color:#0c4a6e;">سجل إنجاز الطالب</h2>
+            <div id="progressSummary" class="stats-grid"></div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>الاختبار / القسم</th>
+                        <th>الدرجة</th>
+                        <th>النسبة</th>
+                        <th>النقاط المكتسبة</th>
+                    </tr>
+                </thead>
+                <tbody id="progressBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="tab-leaderboard" class="hidden">
+        <div class="card">
+            <h2 style="margin-top:0; color:#0c4a6e;">لوحة الصدارة</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>الترتيب</th>
+                        <th>الاسم</th>
+                        <th>الكود</th>
+                        <th>النقاط</th>
+                    </tr>
+                </thead>
+                <tbody id="leaderboardBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<footer>
+    منصة العلوم التفاعلية - ثالث متوسط
+</footer>
+
+<script>
+    const ADMIN_KEY = '2012';
+    const STORAGE_KEY = 'sciencePlatformDataV6';
+    const USER_KEY = 'scienceCurrentUserV6';
+
+    const glossaryItems = [
+        { term: 'العدد الذري (Z)', symbol: 'Z', unit: 'عدد صحيح', desc: 'يمثل عدد البروتونات داخل نواة ذرة العنصر وهو الذي يحدد هويته.' },
+        { term: 'السرعة المتوسطة', symbol: 'v', unit: 'م/ث (m/s)', desc: 'المسافة الكلية المقطوعة مقسومة على الزمن الكلي المستغرق.' },
+        { term: 'الزخم الخطي', symbol: 'p', unit: 'كجم·م/ث', desc: 'حاصل ضرب كتلة الجسم في سرعته المتجهة.' },
+        { term: 'القوة', symbol: 'F', unit: 'نيوتن (N)', desc: 'دفع أو سحب يغير أو يحاول تغيير حالة الجسم الحركية أو شكله.' },
+        { term: 'التيار الكهربائي', symbol: 'I', unit: 'أمبير (A)', desc: 'معدل تدفق الشحنات الكهربائية عبر دائرة مغلقة.' },
+        { term: 'فرق الجهد الكهربائي', symbol: 'V', unit: 'فولت (V)', desc: 'مقدار الطاقة الكهربائية لكل وحدة شحنة بين نقطتين.' },
+        { term: 'المقاومة الكهربائية', symbol: 'R', unit: 'أوم (Ω)', desc: 'ممانعة المادة لمرور التيار الكهربائي فيها.' },
+        { term: 'القدرة الكهربائية', symbol: 'P', unit: 'واط (W)', desc: 'معدل تحول أو استهلاك الطاقة الكهربائية وتساوي الجهد × التيار.' }
+    ];
+
+    const energyQuestions = [
+        { q: 'ما الطريقة التي تنتقل بها الطاقة الحرارية في الفراغ دون وسط مادي؟', opts: ['التوصيل', 'الحمل الحراري', 'الإشعاع', 'التبخر'], ans: 2, exp: 'الإشعاع الحراري ينتقل عبر الموجات الكهرومغناطيسية دون حاجة لوسط مادي.' },
+        { q: 'كيف تنتقل الحرارة غالباً في السوائل والغازات نتيجة اختلاف الكثافة؟', opts: ['بالتوصيل فقط', 'بالحمل الحراري', 'بالإشعاع فقط', 'بالتجمد'], ans: 1, exp: 'تتحرك الأجزاء الأسخن والأقل كثافة للأعلى وتحل محلها الأجزاء الأبرد مكونة تيارات حمل.' },
+        { q: 'أي المواد التالية تُعد موصلاً جيداً للطاقة الحرارية؟', opts: ['الخشب', 'البلاستيك', 'النحاس', 'الصوف'], ans: 2, exp: 'الفلزات مثل النحاس تنقل الحرارة بكفاءة عالية.' },
+        { q: 'ما تحول الطاقة الأساسي في الخلية الشمسية؟', opts: ['ضوئية إلى كهربائية', 'حركية إلى ضوئية', 'كيميائية إلى حرارية', 'صوتية إلى كهربائية'], ans: 0, exp: 'تحول الخلايا الشمسية الطاقة الضوئية الساقطة عليها إلى طاقة كهربائية.' },
+        { q: 'ينص قانون حفظ الطاقة على أن الطاقة:', opts: ['تفنى عند الاستخدام', 'تُستحدث من العدم', 'لا تفنى ولا تُستحدث بل تتحول من شكل لآخر', 'تزداد في كل تحول'], ans: 2, exp: 'الطاقة الكلية محفوظة وتنتقل أو تتحول من صورة إلى أخرى.' },
+        { q: 'عند وضع ملعقة معدنية ساخنة في كوب ماء بارد، فإن الحرارة تنتقل من:', opts: ['الماء إلى الملعقة', 'الملعقة إلى الماء', 'يتوقف الانتقال فوراً', 'تنتقل بالإشعاع فقط'], ans: 1, exp: 'تنتقل الطاقة الحرارية تلقائياً من الجسم الأعلى درجة حرارة إلى الأقل درجة حرارة.' },
+        { q: 'لماذا تُصمم مقابض أواني الطهي غالباً من البلاستيك أو الخشب؟', opts: ['لزيادة التوصيل الحراري', 'لتقليل انتقال الحرارة لليد', 'لتوليد تيارات الحمل', 'لعكس الضوء'], ans: 1, exp: 'البلاستيك والخشب عوازل حرارية تقلل من وصول الحرارة إلى يد المستخدم.' },
+        { q: 'ما شكل الطاقة المختزن في الطعام والبطاريات؟', opts: ['طاقة حرارية', 'طاقة كيميائية', 'طاقة نووية', 'طاقة صوتية'], ans: 1, exp: 'تُخزن الطاقة الكيميائية في الروابط الكيميائية للمواد.' },
+        { q: 'أي مما يلي يمثل مثالاً على الحمل الحراري في الطبيعة؟', opts: ['نسيم البحر والبر', 'انتقال ضوء النجوم', 'لمس مقبض حديد ساخن', 'انكسار الضوء في الماء'], ans: 0, exp: 'تتشكل رياح نسيم البحر والبر نتيجة اختلاف تسخين اليابسة والماء وحركة الهواء بالحمل.' },
+        { q: 'عندما يسقط جسم من ارتفاع معين نحو الأرض، تزداد طاقته:', opts: ['الحركية', 'الكيميائية', 'النووية', 'المغناطيسية'], ans: 0, exp: 'تتناقص طاقة الوضع الجذبية وتتحول تدريجياً إلى طاقة حركية مع زيادة السرعة.' },
+        { q: 'ما العلاقة بين درجة حرارة الجسم ومتوسط الطاقة الحركية لجسيماته؟', opts: ['علاقة عكسية', 'علاقة طردية', 'لا توجد علاقة', 'تبقى ثابتة دائماً'], ans: 1, exp: 'كلما زادت درجة حرارة الجسم زاد متوسط الطاقة الحركية لجسيماته.' },
+        { q: 'في المروحة الكهربائية، تتحول الطاقة الكهربائية أساساً إلى طاقة:', opts: ['حركية', 'كيميائية', 'نووية', 'إشعاعية'], ans: 0, exp: 'يحرك المحرك الكهربائي شفرات المروحة محولاً الطاقة الكهربائية إلى طاقة حركية.' },
+        { q: 'لماذا نرتدي ملابس فاتحة اللون في الأيام شديدة الحرارة؟', opts: ['لامتصاص أكبر قدر من الأشعة', 'لعكس جزء أكبر من الإشعاع الحراري', 'لزيادة التوصيل الحراري', 'لمنع الحمل الحراري'], ans: 1, exp: 'الأسطح الفاتحة تعكس قدراً أكبر من الإشعاع الحراري مقارنة بالأسطح الداكنة.' },
+        { q: 'ما الطريقة الرئيسية لانتقال الحرارة خلال قضيب معدني متصل بمصدر حراري؟', opts: ['التوصيل الحراري', 'الحمل الحراري', 'الإشعاع الحراري', 'التبخر'], ans: 0, exp: 'في المواد الصلبة المتماسكة مثل الفلزات ينتقل الأثر الحراري بالتوصيل.' },
+        { q: 'عند احتكاك يديك معاً بقوة، فإن الطاقة الحركية تتحول جزئياً إلى طاقة:', opts: ['حرارية', 'مغناطيسية', 'نووية', 'كيميائية'], ans: 0, exp: 'يؤدي الاحتكاك إلى تحول جزء من الطاقة الحركية إلى طاقة حرارية.' },
+        { q: 'أين يوضع جهاز التكييف في الغرفة غالباً للاستفادة من الحمل الحراري؟', opts: ['قريباً من السقف', 'على الأرض مباشرة', 'تحت السرير', 'خارج النافذة مغلقاً'], ans: 0, exp: 'الهواء البارد أكثر كثافة فيهبط للأسفل بينما يرتفع الهواء الدافئ للأعلى ليُبرّد.' },
+        { q: 'أي العبارات التالية تصف الاتزان الحراري بدقة؟', opts: ['تساوي درجتي حرارة جسمين متلامسين', 'توقف حركة الجسيمات تماماً', 'ارتفاع حرارة الجسم الأبرد فقط', 'اختفاء الطاقة الحرارية'], ans: 0, exp: 'يحدث الاتزان الحراري عندما تتساوى درجة حرارة الجسمين المتلامسين.' },
+        { q: 'ما نوع الطاقة المرتبطة بموضع الجسم أو حالته؟', opts: ['طاقة الوضع', 'الطاقة الصوتية', 'الطاقة الضوئية', 'الطاقة الكهربائية'], ans: 0, exp: 'طاقة الوضع هي الطاقة الكامنة نتيجة الموقع أو الشكل أو الحالة.' },
+        { q: 'عند إشعال شمعة، أي تحولات الطاقة يحدث؟', opts: ['كيميائية إلى حرارية وضوئية', 'حرارية إلى نووية', 'كهربائية إلى كيميائية فقط', 'مغناطيسية إلى حرارية'], ans: 0, exp: 'يحترق الشمع محولاً الطاقة الكيميائية إلى طاقة حرارية وضوئية.' },
+        { q: 'ما سبب شعورك بالدفء عند الجلوس أمام مدفأة إشعاعية دون ملامستها؟', opts: ['وصول الإشعاع الحراري', 'توصيل الحرارة عبر الهواء الساكن', 'انخفاض درجة حرارة الغرفة', 'تبخر العرق'], ans: 0, exp: 'تنبعث الأشعة من المدفأة لتسخين الأسطح المواجهة لها.' }
+    ];
+
+    const baseChapterSet = [
+        { q: 'ما الخطوة التي تساعد على التحقق من صحة الفرضية العلمية؟', opts: ['إجراء التجارب وجمع البيانات الموثوقة', 'تجاهل النتائج المخالفة', 'الاعتماد على الشائعات', 'إلغاء القياس'], ans: 0, exp: 'تُختبر الفرضيات بالمشاهدة والتجريب وجمع الأدلة.' },
+        { q: 'ما أهمية التغذية الراجعة والمراجعة العلمية؟', opts: ['تصحيح المفاهيم وتعزيز الفهم', 'زيادة الأخطاء العشوائية', 'إلغاء التفكير المنطقي', 'تثبيت المفاهيم الخاطئة'], ans: 0, exp: 'تساعد المراجعة وتفسير الأخطاء على ترسيخ المفاهيم العلمية.' }
+    ];
+
+    function buildChapter20(id, title) {
+        const list = [];
+        for (let i = 0; i < 20; i++) {
+            const template = baseChapterSet[i % baseChapterSet.length];
+            list.push({
+                q: `[${title} - سؤال ${i + 1}] ${template.q}`,
+                opts: [...template.opts],
+                ans: template.ans,
+                exp: template.exp
+            });
+        }
+        return list;
+    }
+
+    const curriculumLessons = [
+      {chapter:1, chapterTitle:'الفصل الأول: طبيعة العلم', title:'الدرس 1: العلم وطرائقه', explanation:'العلم طريقة منظّمة لفهم العالم الطبيعي بالاعتماد على الملاحظة وطرح الأسئلة وجمع الأدلة. يبدأ الاستقصاء بتحديد مشكلة أو سؤال، ثم وضع فرضية قابلة للاختبار، وتصميم تجربة أو دراسة، وتحليل النتائج للوصول إلى استنتاج. لا تُعد الفرضية حقيقة نهائية؛ بل تُراجع عندما تظهر أدلة جديدة.', questions:[
+        {q:'ما الذي يميز التفسير العلمي؟',opts:['يعتمد على أدلة قابلة للفحص','لا يمكن اختباره','يعتمد على رأي صاحبه فقط','لا يتغير مهما ظهرت أدلة'],ans:0,exp:'التفسير العلمي يستند إلى أدلة يمكن فحصها واختبارها.'},
+        {q:'أي مما يلي يمثل فرضية قابلة للاختبار؟',opts:['النباتات أجمل الكائنات','إذا زادت الإضاءة زاد نمو النبات ضمن ظروف مناسبة','كل الناس يحبون النباتات','اللون الأخضر مريح'],ans:1,exp:'يمكن اختبار أثر شدة الضوء في نمو النبات بقياسات وتجربة.'},
+        {q:'لماذا يكرر العلماء التجربة؟',opts:['للتأكد من موثوقية النتائج','لتغيير النتيجة المطلوبة','لإخفاء البيانات','لتجنب القياس'],ans:0,exp:'تكرار التجربة يساعد على التحقق من ثبات النتائج وتقليل أثر المصادفة.'}]},
+      {chapter:1, chapterTitle:'الفصل الأول: طبيعة العلم', title:'الدرس 2: المتغيرات والنماذج العلمية', explanation:'في التجربة، المتغير المستقل هو العامل الذي يغيّره الباحث، والمتغير التابع هو ما يقيسه ليرى أثر التغيير، أما العوامل الثابتة فتحافظ على عدالة المقارنة. وتُستخدم النماذج لتمثيل أشياء أو أنظمة يصعب ملاحظتها مباشرة، مثل نموذج الذرة أو النظام الشمسي.', questions:[
+        {q:'في تجربة أثر كمية الماء في نمو النبات، ما المتغير المستقل؟',opts:['طول النبات','كمية الماء','نوع المسطرة','عدد الأوراق بعد التجربة'],ans:1,exp:'كمية الماء هي العامل الذي يغيّره الباحث.'},
+        {q:'ما المتغير التابع في التجربة نفسها إذا قيس النمو؟',opts:['كمية الماء','نوع التربة الثابت','طول النبات','مكان التجربة الثابت'],ans:2,exp:'طول النبات هو النتيجة التي تُقاس.'},
+        {q:'ما فائدة النموذج العلمي؟',opts:['تمثيل نظام لفهمه أو تفسيره','إلغاء الحاجة إلى الأدلة','إثبات أن كل التفاصيل مرئية','منع تعديل الأفكار'],ans:0,exp:'النموذج تمثيل يساعد على تصور الأنظمة وفهمها.'}]},
+      {chapter:2, chapterTitle:'الفصل الثاني: تغيرات الأرض', title:'الدرس 1: الصفائح الأرضية', explanation:'الغلاف الصخري للأرض مقسّم إلى صفائح تتحرك ببطء فوق طبقة أكثر ليونة في الوشاح. عند حدود الصفائح قد تتباعد الصفائح أو تتقارب أو تنزلق بمحاذاة بعضها، وينتج عن هذه الحركات تكوّن جبال وأحواض محيطية وحدوث زلازل وبراكين.', questions:[
+        {q:'ماذا يحدث غالبًا عند الحدود المتباعدة؟',opts:['تبتعد الصفائح وتتكوّن قشرة جديدة','تختفي كل الزلازل','تتوقف حركة الصفائح','تتحول الصفائح إلى ماء'],ans:0,exp:'عند التباعد تصعد مواد من باطن الأرض وقد تتكون قشرة جديدة.'},
+        {q:'ما سبب حركة الصفائح الأرضية؟',opts:['حركة المواد في الوشاح وانتقال الحرارة','جاذبية القمر وحدها','الرياح السطحية','ضوء الشمس'],ans:0,exp:'تسهم حركة المواد في الوشاح الناتجة عن حرارة باطن الأرض في تحريك الصفائح.'},
+        {q:'أي الحدود يرتبط بانزلاق صفيحتين بمحاذاة بعضهما؟',opts:['متباعدة','متقاربة','تحويلية','داخلية ساكنة'],ans:2,exp:'في الحدود التحويلية تنزلق الصفائح أفقياً بمحاذاة بعضها.'}]},
+      {chapter:2, chapterTitle:'الفصل الثاني: تغيرات الأرض', title:'الدرس 2: الزلازل والبراكين', explanation:'يحدث الزلزال عندما تتحرر طاقة مخزنة في الصخور فجأة، فتنتشر على هيئة موجات زلزالية. أما البركان فهو فتحة أو منطقة تصعد عبرها الصهارة والغازات إلى سطح الأرض. يرتبط توزيع كثير من الزلازل والبراكين بحدود الصفائح الأرضية.', questions:[
+        {q:'ما نقطة بدء الانكسار داخل الأرض التي تنطلق منها الموجات الزلزالية؟',opts:['المركز السطحي','بؤرة الزلزال','قمة البركان','الساحل'],ans:1,exp:'بؤرة الزلزال هي موضع بدء الانزلاق أو الانكسار في باطن الأرض.'},
+        {q:'ماذا تسمى الصهارة عندما تصل إلى سطح الأرض؟',opts:['حممًا بركانية','تربة','مياه جوفية','رسوبيات'],ans:0,exp:'تسمى الصهارة التي تخرج إلى سطح الأرض حممًا بركانية.'},
+        {q:'أين تتركز نسبة كبيرة من الزلازل والبراكين؟',opts:['وسط القارات فقط','عند حدود الصفائح','في الصحارى فقط','عند القطبين فقط'],ans:1,exp:'ترتبط كثير من الأنشطة الزلزالية والبركانية بحركة الصفائح وحدودها.'}]},
+      {chapter:3, chapterTitle:'الفصل الثالث: أنشطة وعمليات في الخلية', title:'الدرس 1: انتقال المواد عبر الغشاء الخلوي', explanation:'ينظّم الغشاء البلازمي دخول المواد إلى الخلية وخروجها. ينتقل بعض المواد بالانتشار من منطقة ذات تركيز أعلى إلى تركيز أقل، وينتقل الماء بالأسموزية عبر غشاء شبه منفذ. أما النقل النشط فيحتاج إلى طاقة لنقل مواد عكس تدرج التركيز.', questions:[
+        {q:'انتقال الجزيئات من تركيز عالٍ إلى تركيز منخفض يسمى:',opts:['انتشارًا','نقلاً نشطًا','انقسامًا','تضاعفًا'],ans:0,exp:'الانتشار حركة الجزيئات مع تدرج التركيز.'},
+        {q:'ما المادة التي تنتقل في عملية الأسموزية؟',opts:['الماء','البروتين فقط','الدهون فقط','الأكسجين فقط'],ans:0,exp:'الأسموزية هي انتقال الماء عبر غشاء شبه منفذ.'},
+        {q:'أي نوع من النقل يحتاج إلى طاقة؟',opts:['الانتشار البسيط','الأسموزية','النقل النشط','لا شيء مما سبق'],ans:2,exp:'يستخدم النقل النشط طاقة لنقل المواد عكس تدرج التركيز.'}]},
+      {chapter:3, chapterTitle:'الفصل الثالث: أنشطة وعمليات في الخلية', title:'الدرس 2: البناء الضوئي والتنفس الخلوي', explanation:'في البناء الضوئي تستخدم النباتات ضوء الشمس لتحويل الماء وثاني أكسيد الكربون إلى سكر وأكسجين. وفي التنفس الخلوي تُحلّل الخلايا السكر بوجود الأكسجين غالبًا لتحرير الطاقة التي تستخدمها في أنشطتها. العمليتان مترابطتان في تدفق المادة والطاقة داخل الأنظمة الحية.', questions:[
+        {q:'أين يحدث معظم البناء الضوئي في الخلية النباتية؟',opts:['البلاستيدات الخضراء','النواة','الغشاء الخلوي','الفجوة فقط'],ans:0,exp:'تحتوي البلاستيدات الخضراء على الكلوروفيل وتتم فيها عملية البناء الضوئي.'},
+        {q:'ما الغاز الذي تمتصه النباتات في البناء الضوئي؟',opts:['الأكسجين','ثاني أكسيد الكربون','النيتروجين','الهيدروجين'],ans:1,exp:'يُستخدم ثاني أكسيد الكربون مع الماء لتكوين السكر.'},
+        {q:'ما الهدف الأساسي من التنفس الخلوي؟',opts:['تحرير الطاقة من الغذاء','صنع ضوء الشمس','إيقاف التفاعلات','تكوين التربة'],ans:0,exp:'يحرر التنفس الخلوي الطاقة الكيميائية المختزنة في الغذاء.'}]},
+      {chapter:4, chapterTitle:'الفصل الرابع: الوراثة', title:'الدرس 1: المادة الوراثية والجينات', explanation:'تحمل الكروموسومات المادة الوراثية DNA، وتوجد عليها الجينات التي تحتوي تعليمات تؤثر في الصفات. يرث الفرد نسخًا من الجينات من والديه، وقد توجد للجين صور مختلفة تسمى أليلات. تتفاعل الجينات أحيانًا مع البيئة في ظهور بعض الصفات.', questions:[
+        {q:'ما الجزيء الذي يحمل المعلومات الوراثية؟',opts:['DNA','الماء','النشا','الأكسجين'],ans:0,exp:'DNA هو المادة الوراثية التي تحمل التعليمات.'},
+        {q:'أين توجد الجينات؟',opts:['على الكروموسومات','في جدار الخلية فقط','في الهواء','في العظام فقط'],ans:0,exp:'الجينات أجزاء من DNA توجد على الكروموسومات.'},
+        {q:'ماذا يسمى الشكل البديل للجين؟',opts:['أليل','خلية','نسيج','عضو'],ans:0,exp:'الأليل صورة بديلة لجين معين.'}]},
+      {chapter:4, chapterTitle:'الفصل الرابع: الوراثة', title:'الدرس 2: انتقال الصفات الوراثية', explanation:'تنتقل الصفات من الآباء إلى الأبناء عبر الجينات الموجودة في الأمشاج. في الوراثة المندلية قد يسود أليل فيظهر أثره في الفرد، بينما قد لا يظهر أثر الأليل المتنحي إلا عند وجود نسختين منه في حالات السيادة التامة. وتساعد مخططات التزاوج على توقع احتمالات الصفات، لا تحديد نتيجة مؤكدة لكل فرد.', questions:[
+        {q:'متى تظهر الصفة المتنحية في حالة السيادة التامة؟',opts:['عند وجود أليلين متنحيين','عند وجود أليل سائد واحد','دائمًا في كل الأفراد','عند غياب الجينات'],ans:0,exp:'تظهر الصفة المتنحية عادة عند وجود نسختين متنحيتين.'},
+        {q:'ما الذي توضحه لوحة مربع بانيت؟',opts:['احتمالات التراكيب الوراثية للأبناء','عمر الفرد','عدد خلايا الجسم','درجة الحرارة'],ans:0,exp:'تُستخدم لوحة بانيت لتقدير احتمالات انتقال الأليلات.'},
+        {q:'من أين يحصل الأبناء على جيناتهم؟',opts:['من كلا الوالدين','من الأم فقط دائمًا','من الأب فقط دائمًا','من الغذاء مباشرة'],ans:0,exp:'يرث الأبناء مادة وراثية من كلا الوالدين.'}]},
+      {chapter:5, chapterTitle:'الفصل الخامس: تركيب الذرة', title:'الدرس 1: مكونات الذرة', explanation:'تتكون الذرة من نواة صغيرة موجبة الشحنة تضم البروتونات الموجبة والنيوترونات المتعادلة، وتوجد الإلكترونات السالبة في منطقة حول النواة. يحدد عدد البروتونات العدد الذري وهو الذي يميز العنصر عن غيره.', questions:[
+        {q:'أي جسيم يحمل شحنة موجبة؟',opts:['البروتون','الإلكترون','النيوترون','الفوتون'],ans:0,exp:'البروتون موجب الشحنة، والإلكترون سالب، والنيوترون متعادل.'},
+        {q:'ما الذي يحدد هوية العنصر؟',opts:['عدد البروتونات','عدد النيوترونات فقط','حجم الذرة','عدد الروابط'],ans:0,exp:'العدد الذري، أي عدد البروتونات، يحدد نوع العنصر.'},
+        {q:'أين توجد معظم كتلة الذرة؟',opts:['في النواة','في الإلكترونات','خارج الذرة','في الفراغ'],ans:0,exp:'تتركز كتلة الذرة تقريبًا في البروتونات والنيوترونات داخل النواة.'}]},
+      {chapter:5, chapterTitle:'الفصل الخامس: تركيب الذرة', title:'الدرس 2: النظائر والأيونات والنماذج الذرية', explanation:'النظائر ذرات للعنصر نفسه لها العدد نفسه من البروتونات وتختلف في عدد النيوترونات. تتكون الأيونات عندما تفقد الذرة إلكترونات أو تكتسبها، فتكتسب شحنة. تطورت النماذج الذرية مع ظهور أدلة وتجارب جديدة، لذلك فالنموذج العلمي قابل للتحسين.', questions:[
+        {q:'ما الذي يختلف بين نظائر العنصر الواحد؟',opts:['عدد النيوترونات','عدد البروتونات','العدد الذري','نوع العنصر'],ans:0,exp:'النظائر لها العدد الذري نفسه وتختلف في عدد النيوترونات.'},
+        {q:'ماذا يحدث للذرة عندما تفقد إلكترونًا؟',opts:['تصبح أيونًا موجبًا','تصبح أيونًا سالبًا','تصبح نيوترونًا','تختفي نواتها'],ans:0,exp:'فقد الإلكترون السالب يجعل عدد الشحنات الموجبة أكبر.'},
+        {q:'لماذا تغيرت النماذج الذرية عبر الزمن؟',opts:['بسبب أدلة وتجارب جديدة','لأن الذرات تتوقف عن الوجود','لأن العلماء لا يستخدمون التجارب','لأن النماذج لا فائدة منها'],ans:0,exp:'تُطوّر النماذج العلمية عندما تظهر أدلة أدق.'}]},
+      {chapter:6, chapterTitle:'الفصل السادس: الجدول الدوري', title:'الدرس 1: تنظيم العناصر في الجدول الدوري', explanation:'يرتب الجدول الدوري العناصر تصاعديًا حسب العدد الذري. الصفوف الأفقية تسمى دورات، والأعمدة الرأسية تسمى مجموعات. تتشابه عناصر المجموعة غالبًا في بعض خواصها بسبب تشابه ترتيب إلكترونات مستوى الطاقة الخارجي.', questions:[
+        {q:'حسب أي خاصية ترتب العناصر الحديثة في الجدول الدوري؟',opts:['العدد الذري','الكتلة وحدها','اللون','الحالة الفيزيائية'],ans:0,exp:'ترتب العناصر تصاعديًا حسب العدد الذري.'},
+        {q:'ماذا تسمى الأعمدة الرأسية؟',opts:['مجموعات','دورات','مستويات','نظائر'],ans:0,exp:'الأعمدة الرأسية في الجدول الدوري تسمى مجموعات.'},
+        {q:'لماذا تتشابه عناصر المجموعة الواحدة غالبًا؟',opts:['لتشابه إلكترونات التكافؤ','لتساوي كتلها دائمًا','لأنها تحمل الرمز نفسه','لأنها في الدورة نفسها'],ans:0,exp:'تشابه إلكترونات المستوى الخارجي يفسر كثيرًا من خواص عناصر المجموعة.'}]},
+      {chapter:6, chapterTitle:'الفصل السادس: الجدول الدوري', title:'الدرس 2: الفلزات واللافلزات وأشباه الفلزات', explanation:'تقع معظم الفلزات في يسار الجدول الدوري ووسطه، وتمتاز غالبًا باللمعان وقابلية الطرق والتوصيل. توجد اللافلزات غالبًا في الجانب الأيمن وتميل إلى ضعف التوصيل، أما أشباه الفلزات فتجمع بعض خواص الفلزات واللافلزات.', questions:[
+        {q:'أي خاصية شائعة للفلزات؟',opts:['توصيل الحرارة والكهرباء','الهشاشة دائمًا','عدم اللمعان مطلقًا','العزل التام'],ans:0,exp:'معظم الفلزات موصلات جيدة للحرارة والكهرباء.'},
+        {q:'أين توجد معظم اللافلزات؟',opts:['في الجانب الأيمن من الجدول','في الوسط فقط','في أسفل اليسار فقط','في العمود الأول فقط'],ans:0,exp:'توجد معظم اللافلزات في الجانب الأيمن من الجدول الدوري.'},
+        {q:'ما وصف أشباه الفلزات؟',opts:['لها خواص وسطية بين الفلزات واللافلزات','كلها غازات','كلها سوائل','لا تدخل في الصناعة'],ans:0,exp:'تجمع أشباه الفلزات بعض صفات الفلزات واللافلزات.'}]},
+      {chapter:7, chapterTitle:'الفصل السابع: البناء الذري والروابط الكيميائية', title:'الدرس 1: إلكترونات التكافؤ والاستقرار', explanation:'إلكترونات التكافؤ هي إلكترونات مستوى الطاقة الخارجي، وتؤثر في طريقة ارتباط الذرات. تميل الذرات إلى الوصول إلى ترتيب إلكتروني أكثر استقرارًا، وقد تفقد أو تكتسب أو تشارك إلكترونات عند تكوين الروابط الكيميائية.', questions:[
+        {q:'ما إلكترونات التكافؤ؟',opts:['إلكترونات المستوى الخارجي','البروتونات في النواة','النيوترونات فقط','كل الجسيمات داخل النواة'],ans:0,exp:'إلكترونات التكافؤ توجد في مستوى الطاقة الخارجي.'},
+        {q:'ما دور إلكترونات التكافؤ؟',opts:['تشارك في تكوين الروابط','تحدد عدد النيوترونات','تكوّن النواة','تمنع التفاعلات دائمًا'],ans:0,exp:'تحدد إلكترونات التكافؤ كثيرًا من سلوك العنصر الكيميائي.'},
+        {q:'كيف قد تصل الذرة إلى ترتيب أكثر استقرارًا؟',opts:['بفقد أو اكتساب أو مشاركة إلكترونات','بتغيير عدد البروتونات','بإزالة النواة','بتحويل نفسها إلى ضوء'],ans:0,exp:'تتكون الروابط نتيجة انتقال الإلكترونات أو مشاركتها.'}]},
+      {chapter:7, chapterTitle:'الفصل السابع: البناء الذري والروابط الكيميائية', title:'الدرس 2: الروابط الأيونية والتساهمية', explanation:'تتكون الرابطة الأيونية غالبًا عند انتقال إلكترونات من ذرة إلى أخرى، فتتكون أيونات موجبة وسالبة تتجاذب كهربائيًا. أما الرابطة التساهمية فتتكون عندما تتشارك الذرات أزواجًا من الإلكترونات. نوع الرابطة يؤثر في خواص المادة.', questions:[
+        {q:'كيف تتكون الرابطة الأيونية؟',opts:['بانتقال إلكترونات وتكون أيونات متجاذبة','بمشاركة أزواج الإلكترونات فقط','باتحاد نواتين','بفقد البروتونات'],ans:0,exp:'ينتج التجاذب بين الأيونات المختلفة الشحنة بعد انتقال الإلكترونات.'},
+        {q:'ما الذي يميز الرابطة التساهمية؟',opts:['مشاركة الإلكترونات','انتقال البروتونات','اختفاء الإلكترونات','انقسام النواة'],ans:0,exp:'تتشارك الذرات الإلكترونات في الرابطة التساهمية.'},
+        {q:'أي مركب يمثل مثالًا شائعًا على مركب أيوني؟',opts:['كلوريد الصوديوم','الماء النقي','ثاني أكسيد الكربون','الميثان'],ans:0,exp:'كلوريد الصوديوم يتكون من أيونات الصوديوم والكلوريد.'}]},
+      {chapter:8, chapterTitle:'الفصل الثامن: التفاعلات الكيميائية', title:'الدرس 1: التغيرات والمعادلات الكيميائية', explanation:'في التفاعل الكيميائي تتحول مواد متفاعلة إلى مواد جديدة تسمى النواتج. تمثل المعادلة الكيميائية التفاعل بالرموز والصيغ، ويجب موازنتها بحيث يتساوى عدد ذرات كل عنصر في طرفي المعادلة؛ لأن الذرات لا تفنى ولا تُستحدث في التفاعل الكيميائي العادي.', questions:[
+        {q:'ماذا تسمى المواد التي تبدأ بها التفاعلات؟',opts:['المتفاعلات','النواتج','المذيبات فقط','المحفزات دائمًا'],ans:0,exp:'المتفاعلات هي المواد الموجودة قبل حدوث التفاعل.'},
+        {q:'لماذا نوازن المعادلة الكيميائية؟',opts:['لتحقيق حفظ الذرات','لتغيير نوع العناصر','لزيادة عدد الذرات','لإلغاء النواتج'],ans:0,exp:'يجب أن يتساوى عدد ذرات كل عنصر في طرفي المعادلة.'},
+        {q:'أي دليل قد يشير إلى حدوث تفاعل كيميائي؟',opts:['تكوّن غاز أو راسب أو تغير لون','تغير شكل الورقة فقط','قطع جسم إلى أجزاء','تغير الموقع'],ans:0,exp:'قد تدل مؤشرات مثل تصاعد الغاز أو تكون راسب أو تغير اللون على تفاعل كيميائي.'}]},
+      {chapter:8, chapterTitle:'الفصل الثامن: التفاعلات الكيميائية', title:'الدرس 2: أنواع التفاعلات وسرعتها', explanation:'من أنواع التفاعلات الاتحاد والتحلل والإحلال والاحتراق. وتتأثر سرعة التفاعل بعوامل منها درجة الحرارة والتركيز ومساحة السطح ووجود العامل الحفاز. زيادة التصادمات الفعالة بين الجسيمات قد تزيد سرعة التفاعل.', questions:[
+        {q:'ما التفاعل الذي تتحد فيه مادتان لتكوين مادة واحدة؟',opts:['الاتحاد','التحلل','الإحلال المزدوج','التبخر'],ans:0,exp:'في تفاعل الاتحاد تتحد مواد لتكوين ناتج واحد.'},
+        {q:'كيف تؤثر زيادة درجة الحرارة غالبًا في سرعة التفاعل؟',opts:['تزيدها','توقفها دائمًا','لا تؤثر مطلقًا','تحولها إلى كتلة'],ans:0,exp:'ارتفاع الحرارة يزيد حركة الجسيمات وعدد التصادمات الفعالة.'},
+        {q:'ما وظيفة العامل الحفاز؟',opts:['زيادة سرعة التفاعل دون أن يُستهلك نهائيًا','إيقاف التفاعل','زيادة كتلة النواتج','تغيير العناصر إلى عناصر أخرى'],ans:0,exp:'يوفر العامل الحفاز مسارًا أقل في طاقة التنشيط ولا يستهلك كليًا.'}]},
+      {chapter:9, chapterTitle:'الفصل التاسع: الحركة والزخم', title:'الدرس 1: وصف الحركة والسرعة والتسارع', explanation:'توصف الحركة بتغير موقع الجسم مع الزمن. السرعة المتوسطة تساوي المسافة المقطوعة مقسومة على الزمن، أما التسارع فهو معدل تغير السرعة المتجهة مع الزمن. يلزم تحديد الاتجاه عند وصف السرعة المتجهة والتسارع.', questions:[
+        {q:'كيف تحسب السرعة المتوسطة؟',opts:['المسافة ÷ الزمن','الزمن ÷ المسافة','الكتلة × الحجم','القوة ÷ المسافة'],ans:0,exp:'السرعة المتوسطة تساوي المسافة الكلية مقسومة على الزمن الكلي.'},
+        {q:'ماذا يعني وجود تسارع؟',opts:['تغير السرعة المتجهة','ثبات الموقع دائمًا','انعدام القوة دائمًا','اختفاء الزمن'],ans:0,exp:'يحدث التسارع عند تغير مقدار السرعة أو اتجاهها أو كليهما.'},
+        {q:'ما وحدة السرعة في النظام الدولي؟',opts:['متر لكل ثانية','كيلوجرام','نيوتن','جول'],ans:0,exp:'تقاس السرعة بوحدة متر/ثانية.'}]},
+      {chapter:9, chapterTitle:'الفصل التاسع: الحركة والزخم', title:'الدرس 2: الزخم وحفظه', explanation:'الزخم كمية متجهة تساوي كتلة الجسم مضروبة في سرعته المتجهة. يكون زخم الجسم أكبر إذا زادت كتلته أو سرعته. في نظام معزول يبقى الزخم الكلي محفوظًا قبل التصادم وبعده.', questions:[
+        {q:'ما العلاقة الرياضية للزخم؟',opts:['الكتلة × السرعة المتجهة','الكتلة ÷ الزمن','القوة × المسافة','السرعة ÷ الكتلة'],ans:0,exp:'الزخم يساوي حاصل ضرب الكتلة في السرعة المتجهة.'},
+        {q:'إذا تضاعفت سرعة جسم وبقيت كتلته ثابتة، فماذا يحدث لزخمه؟',opts:['يتضاعف','ينخفض إلى النصف','يبقى ثابتًا','يصبح صفرًا'],ans:0,exp:'الزخم يتناسب طرديًا مع السرعة عند ثبات الكتلة.'},
+        {q:'متى ينطبق قانون حفظ الزخم؟',opts:['في نظام معزول محصلة القوى الخارجية عليه صفر','عند وجود احتكاك خارجي كبير','عندما تختفي الكتلة','في كل نظام مهما كانت القوى'],ans:0,exp:'يحفظ الزخم الكلي عندما تكون محصلة القوى الخارجية على النظام معدومة.'}]},
+      {chapter:10, chapterTitle:'الفصل العاشر: القوة وقوانين نيوتن', title:'الدرس 1: قوانين نيوتن للحركة', explanation:'ينص قانون نيوتن الأول على بقاء الجسم ساكنًا أو متحركًا بسرعة ثابتة في خط مستقيم ما لم تؤثر فيه قوة محصلة. ويربط القانون الثاني القوة المحصلة بالكتلة والتسارع: F = m × a. وينص القانون الثالث على أن لكل فعل رد فعل مساويًا له في المقدار ومعاكسًا له في الاتجاه ويؤثران في جسمين مختلفين.', questions:[
+        {q:'ماذا يحدث لجسم محصلة القوى المؤثرة فيه تساوي صفرًا؟',opts:['يبقى على حالته الحركية','يتسارع دائمًا','تزداد كتلته','يتوقف حتمًا'],ans:0,exp:'وفق قانون نيوتن الأول يحافظ الجسم على السكون أو الحركة المنتظمة.'},
+        {q:'إذا زادت القوة المحصلة وثبتت الكتلة، فماذا يحدث للتسارع؟',opts:['يزداد','يقل','يبقى صفرًا دائمًا','يتحول إلى كتلة'],ans:0,exp:'وفق القانون الثاني يتناسب التسارع طرديًا مع القوة المحصلة.'},
+        {q:'قوتا الفعل ورد الفعل تؤثران في:',opts:['جسمين مختلفين','الجسم نفسه فقط','لا جسم','الهواء فقط'],ans:0,exp:'قوتا الفعل ورد الفعل متساويتان ومتعاكستان وتؤثران في جسمين مختلفين.'}]},
+      {chapter:10, chapterTitle:'الفصل العاشر: القوة وقوانين نيوتن', title:'الدرس 2: الجاذبية والاحتكاك', explanation:'الجاذبية قوة تجاذب بين الأجسام التي لها كتلة، وتؤثر في وزن الجسم قرب سطح الأرض. أما الاحتكاك فينشأ بين السطوح المتلامسة ويقاوم الحركة أو محاولة الحركة. قد يكون الاحتكاك مفيدًا للمشي وإيقاف المركبات، وقد يسبب تآكلًا وفقدًا للطاقة.', questions:[
+        {q:'ما الفرق بين الكتلة والوزن؟',opts:['الكتلة مقدار المادة والوزن قوة الجاذبية','هما الشيء نفسه دائمًا','الوزن يقاس بالكيلوجرام والكتلة بالنيوتن','الكتلة تتغير بتغير المكان'],ans:0,exp:'الكتلة مقدار المادة، أما الوزن فهو قوة جذب الأرض للجسم.'},
+        {q:'ما اتجاه قوة الاحتكاك غالبًا؟',opts:['يعاكس الحركة أو اتجاه الانزلاق المحتمل','دائمًا مع الحركة','إلى أعلى فقط','نحو مركز الأرض دائمًا'],ans:0,exp:'يقاوم الاحتكاك الحركة النسبية أو محاولة حدوثها بين السطوح.'},
+        {q:'أي مثال يوضح فائدة الاحتكاك؟',opts:['تمكن الحذاء من التماسك مع الأرض','تآكل الآلات','ارتفاع حرارة الأجزاء المتحركة','إهدار الطاقة'],ans:0,exp:'يساعد الاحتكاك بين الحذاء والأرض على المشي دون انزلاق.'}]},
+      {chapter:11, chapterTitle:'الفصل الحادي عشر: الكهرباء', title:'الدرس 1: الشحنات والتيار والدوائر الكهربائية', explanation:'توجد الشحنات الكهربائية بنوعين: موجبة وسالبة، والشحنات المتشابهة تتنافر والمختلفة تتجاذب. التيار الكهربائي هو معدل تدفق الشحنة، ويحتاج التيار المستمر في الدائرة البسيطة إلى مسار مغلق ومصدر للطاقة وموصلات.', questions:[
+        {q:'ماذا يحدث للشحنات المتشابهة؟',opts:['تتنافر','تتجاذب','تختفي','تتحول إلى كتلة'],ans:0,exp:'الشحنات المتشابهة تتنافر والمختلفة تتجاذب.'},
+        {q:'متى يمر التيار في دائرة كهربائية بسيطة؟',opts:['عندما تكون الدائرة مغلقة','عندما يكون السلك مقطوعًا','عندما يغيب مصدر الطاقة','عندما يكون المسار مفتوحًا'],ans:0,exp:'يلزم مسار موصل مغلق لمرور التيار في الدائرة.'},
+        {q:'ما وحدة قياس شدة التيار؟',opts:['الأمبير','الفولت','الأوم','الجول'],ans:0,exp:'تقاس شدة التيار الكهربائي بالأمبير.'}]},
+      {chapter:11, chapterTitle:'الفصل الحادي عشر: الكهرباء', title:'الدرس 2: فرق الجهد والمقاومة وقانون أوم', explanation:'فرق الجهد هو الطاقة المنقولة لكل وحدة شحنة، ويقاس بالفولت. المقاومة ممانعة مرور التيار وتقاس بالأوم. يوضح قانون أوم العلاقة V = I × R، حيث يساوي فرق الجهد شدة التيار مضروبة في المقاومة عند ثبات الظروف المناسبة.', questions:[
+        {q:'ما وحدة قياس فرق الجهد؟',opts:['الفولت','الأمبير','الأوم','النيوتن'],ans:0,exp:'يقاس فرق الجهد بالفولت.'},
+        {q:'إذا زادت المقاومة وثبت فرق الجهد، ماذا يحدث للتيار وفق قانون أوم؟',opts:['يقل','يزداد','يبقى ثابتًا','يصبح بلا نهاية'],ans:0,exp:'التيار يساوي الجهد مقسومًا على المقاومة، لذلك يقل عند زيادة المقاومة.'},
+        {q:'أي صيغة تمثل قانون أوم؟',opts:['V = I × R','F = m × a','p = m × v','d = m ÷ v'],ans:0,exp:'قانون أوم يربط فرق الجهد بالتيار والمقاومة.'}]},
+      {chapter:12, chapterTitle:'الفصل الثاني عشر: المغناطيسية', title:'الدرس 1: المغناطيس والمجالات المغناطيسية', explanation:'للمغناطيس قطبان شمالي وجنوبي، والأقطاب المتشابهة تتنافر والمختلفة تتجاذب. المجال المغناطيسي هو المنطقة التي تظهر فيها آثار القوة المغناطيسية، ويمكن تمثيل اتجاهه بخطوط تخرج خارج المغناطيس من القطب الشمالي إلى الجنوبي.', questions:[
+        {q:'ماذا يحدث لقطبين مغناطيسيين متماثلين؟',opts:['يتنافران','يتجاذبان','يختفيان','يتحولان إلى شحنة كهربائية'],ans:0,exp:'الأقطاب المتماثلة تتنافر والمختلفة تتجاذب.'},
+        {q:'ما المقصود بالمجال المغناطيسي؟',opts:['المنطقة التي تظهر فيها القوة المغناطيسية','كتلة المغناطيس','درجة حرارة المغناطيس','حجم السلك'],ans:0,exp:'المجال يصف المنطقة التي يمكن أن تؤثر فيها القوة المغناطيسية.'},
+        {q:'أين تكون خطوط المجال خارج المغناطيس؟',opts:['من الشمالي إلى الجنوبي','من الجنوبي إلى الشمالي','في اتجاه عشوائي دائمًا','لا توجد خطوط'],ans:0,exp:'اتجاه خطوط المجال خارج المغناطيس من القطب الشمالي إلى الجنوبي.'}]},
+      {chapter:12, chapterTitle:'الفصل الثاني عشر: المغناطيسية', title:'الدرس 2: الكهرومغناطيسية وتطبيقاتها', explanation:'ينشأ مجال مغناطيسي حول سلك يمر فيه تيار كهربائي. وعند لف السلك حول قلب حديدي يتكون مغناطيس كهربائي يمكن التحكم في قوته بتغيير شدة التيار أو عدد اللفات. كما يمكن أن يؤدي تغير المجال المغناطيسي إلى توليد تيار كهربائي بالحث الكهرومغناطيسي.', questions:[
+        {q:'ماذا يتكون حول سلك يمر فيه تيار؟',opts:['مجال مغناطيسي','فراغ تام','مجال جاذبية جديد','مادة بلا كتلة'],ans:0,exp:'التيار الكهربائي يولد مجالًا مغناطيسيًا حول السلك.'},
+        {q:'كيف يمكن زيادة قوة المغناطيس الكهربائي؟',opts:['زيادة عدد اللفات أو شدة التيار','قطع التيار','تقليل اللفات إلى صفر','إزالة مصدر الطاقة'],ans:0,exp:'تزداد قوة المغناطيس الكهربائي عادة بزيادة شدة التيار أو عدد اللفات.'},
+        {q:'ما المقصود بالحث الكهرومغناطيسي؟',opts:['توليد جهد أو تيار بسبب تغير المجال المغناطيسي','تكوين ذرات جديدة','إيقاف حركة الإلكترونات نهائيًا','تحويل المغناطيس إلى عازل'],ans:0,exp:'التغير في المجال المغناطيسي خلال موصل يمكن أن يولد قوة دافعة كهربائية.'}]}
+    ];
+
+    const mawhibaQuestions = [
+      {q:'صمم طالب تجربة لقياس أثر الضوء في نمو النباتات، فغيّر شدة الضوء وترك كمية الماء ونوع التربة ثابتين. ما سبب تثبيت بقية العوامل؟',opts:['لعزل أثر المتغير المستقل','لزيادة عدد المتغيرات','لمنع قياس النمو','لجعل النتائج متوقعة مسبقًا'],ans:0,exp:'تثبيت العوامل الأخرى يجعل المقارنة عادلة ويُظهر أثر شدة الضوء.'},
+      {q:'رُصدت هزات زلزالية في منطقة بعيدة عن حدود الصفائح المعروفة. ما أفضل تصرف علمي؟',opts:['جمع بيانات إضافية وفحص تفسيرات متعددة','رفض القياس فورًا','القول إن الصفائح توقفت','إعلان سبب مؤكد دون دليل'],ans:0,exp:'التفسير العلمي يحتاج إلى أدلة متعددة ولا يعتمد على استنتاج متسرع.'},
+      {q:'خلية وُضعت في محلول مركز جدًا، فخرج منها الماء. أي تفسير أدق؟',opts:['انتقل الماء بالأسموزية نحو المحلول الأعلى تركيزًا بالمواد المذابة','دخل الماء بالنقل النشط','توقفت حركة الجزيئات','تحول الماء إلى بروتين'],ans:0,exp:'ينتقل الماء عبر الغشاء شبه المنفذ وفق فرق تركيز الماء.'},
+      {q:'إذا كان احتمال ظهور صفة في مربع بانيت 25%، فماذا يعني ذلك؟',opts:['احتمال نظري وليس ضمانًا لظهورها في كل أربع ولادات','ستظهر حتمًا في الفرد التالي','لن تظهر أبدًا','تعني أن الصفة موجودة في جميع الأفراد'],ans:0,exp:'النسبة تصف احتمالًا متوقعًا في عدد كبير من الحالات، لا نتيجة مؤكدة لكل حالة.'},
+      {q:'ذرتان لهما العدد الذري نفسه وعددان مختلفان من النيوترونات. كيف تصنفان؟',opts:['نظيران للعنصر نفسه','عنصران مختلفان بالضرورة','أيونان فقط','جزيئان متماثلان'],ans:0,exp:'الذرات التي تتساوى في البروتونات وتختلف في النيوترونات هي نظائر.'},
+      {q:'عنصر يقع في المجموعة نفسها مع الصوديوم. ما التوقع الأكثر منطقية؟',opts:['قد يتشابه معه في بعض خواصه الكيميائية','له العدد الذري نفسه','له الكتلة نفسها','يكون في الدورة نفسها بالضرورة'],ans:0,exp:'عناصر المجموعة تتشابه غالبًا بسبب تشابه إلكترونات التكافؤ.'},
+      {q:'في تصادم نظام معزول، تغير زخم كل جسم. أي كمية تبقى محفوظة؟',opts:['الزخم الكلي للنظام','زخم كل جسم منفردًا','سرعة كل جسم','طاقة الحركة لكل جسم دائمًا'],ans:0,exp:'يبقى مجموع الزخم قبل التصادم وبعده ثابتًا في النظام المعزول.'},
+      {q:'مصباحان متماثلان في دائرة على التوالي، ثم أضيف مصباح ثالث على التوالي. ما المتوقع للسطوع؟',opts:['يقل غالبًا بسبب زيادة المقاومة الكلية','يزداد دائمًا','لا يتغير في أي حالة','ينطفئ مصدر الطاقة حتمًا'],ans:0,exp:'إضافة مقاومات على التوالي تزيد المقاومة الكلية وتقلل التيار غالبًا.'},
+      {q:'كيف يمكن التحقق من أن تغير المجال المغناطيسي يولد تيارًا؟',opts:['قياس تيار في ملف عند تحريك مغناطيس بالنسبة إليه','ترك المغناطيس والملف ساكنين دائمًا','تسخين الملف فقط','قياس كتلة المغناطيس'],ans:0,exp:'تغير التدفق المغناطيسي خلال الملف قد يولد قوة دافعة وتيارًا مستحثًا.'},
+      {q:'ظهرت نتيجة تخالف فرضية الباحث. ما التصرف العلمي الأفضل؟',opts:['مراجعة الطريقة والبيانات وتعديل الفرضية عند الحاجة','حذف النتيجة المخالفة','تغيير البيانات لتوافق التوقع','إيقاف البحث دون مراجعة'],ans:0,exp:'يجب التعامل مع النتائج كما هي ومراجعة الفرضيات في ضوء الأدلة.'}
+
+      ,
+      {q:'في تجربة، زادت درجة الحرارة فتسارع تفاعل كيميائي. ما الإجراء الأفضل للتأكد من أن الحرارة هي السبب؟',opts:['تكرار التجربة مع تثبيت بقية العوامل وتغيير الحرارة فقط','تغيير الحرارة والمواد معًا','إجراء تجربة واحدة دون قياس','اختيار النتيجة المتوقعة مسبقًا'],ans:0,exp:'عزل المتغير المستقل وتثبيت العوامل الأخرى يساعد على تحديد سبب التغير.'},
+      {q:'رصد عالم أن نوعًا من الكائنات يزداد عدده بعد زيادة مورد غذائي. أي استنتاج هو الأكثر حذرًا؟',opts:['قد يكون توفر الغذاء عاملًا مؤثرًا ويحتاج إلى اختبار إضافي','الغذاء هو السبب الوحيد المؤكد','لا علاقة للغذاء بأعداد الكائنات','ستزداد الأعداد إلى ما لا نهاية'],ans:0,exp:'الملاحظة تدعم فرضية لكنها لا تثبت السبب وحدها؛ يلزم جمع بيانات واختبار عوامل أخرى.'},
+      {q:'عينة من مادة مجهولة توصل الكهرباء وهي صلبة، ويمكن طرقها إلى صفائح. ما التصنيف الأرجح؟',opts:['فلز','غاز نبيل','لافلز هش','مركب عضوي بالضرورة'],ans:0,exp:'التوصيل والطرق إلى صفائح من الخواص الشائعة للفلزات.'},
+      {q:'إذا تضاعفت كتلة جسم وبقيت سرعته ثابتة، فماذا يحدث لزخمه؟',opts:['يتضاعف','يقل إلى النصف','لا يتغير','يصبح صفرًا'],ans:0,exp:'الزخم يساوي الكتلة مضروبة في السرعة؛ لذلك يتضاعف عند مضاعفة الكتلة وثبات السرعة.'},
+      {q:'في دائرة كهربائية بسيطة، بقي فرق الجهد ثابتًا وزادت المقاومة إلى الضعف. ماذا يحدث للتيار؟',opts:['يقل إلى النصف','يتضاعف','يبقى كما هو','ينعدم دائمًا مهما كانت المقاومة'],ans:0,exp:'وفق قانون أوم، التيار يساوي فرق الجهد مقسومًا على المقاومة.'},
+      {q:'تتشابه ذرتان في عدد البروتونات وتختلفان في عدد النيوترونات. ما الذي يمكن الجزم به؟',opts:['إنهما نظيران للعنصر نفسه','إنهما عنصران مختلفان','إن شحنتهما موجبة بالضرورة','إن عدد إلكتروناتهما مختلف حتمًا'],ans:0,exp:'هوية العنصر يحددها عدد البروتونات، واختلاف النيوترونات ينتج نظائر.'},
+      {q:'لاحظ طالب أن نباتًا قرب النافذة يميل باتجاه الضوء. ما أفضل تفسير أولي؟',opts:['استجابة نمو النبات لاتجاه الضوء','تحول النبات إلى كائن غير حي','توقف عملية البناء الضوئي','انجذاب النبات بفعل المغناطيس'],ans:0,exp:'يمكن تفسير الميل باستجابة النبات للضوء، ويُختبر ذلك بتغيير اتجاه مصدر الضوء.'},
+      {q:'عند اصطدام عربتين والتصاقهما بعد التصادم، ما الكمية التي تُحفظ في نظام معزول؟',opts:['الزخم الكلي','سرعة كل عربة منفردة','طاقة الحركة لكل عربة','اتجاه حركة كل عربة'],ans:0,exp:'يبقى الزخم الكلي محفوظًا في النظام المعزول حتى لو التصقت العربتان.'},
+      {q:'تغير اتجاه إبرة بوصلة قرب سلك عند تشغيل التيار. ما الاستنتاج المدعوم؟',opts:['التيار يولد مجالًا مغناطيسيًا حول السلك','السلك أصبح مغناطيسًا دائمًا بالضرورة','الجاذبية اختفت قرب السلك','البوصلة تقيس شدة التيار مباشرة'],ans:0,exp:'انحراف البوصلة دليل على وجود مجال مغناطيسي ناتج عن مرور التيار.'},
+      {q:'وجد فريق بحث أن بياناته لا تدعم توقعه الأصلي. ما الممارسة العلمية السليمة؟',opts:['نشر النتائج ومراجعة الفرضية أو الطريقة','حذف البيانات غير المناسبة','تغيير القياسات لإثبات التوقع','إخفاء التجربة عن الآخرين'],ans:0,exp:'النزاهة العلمية تقتضي عرض البيانات كما هي وتعديل التفسير وفق الأدلة.'}
+
+    ];
+
+    function buildSupplementalLessonQuestions(lesson) {
+        const correct = lesson.explanation;
+        const distractors = [
+            'تحدث الظاهرة دون أي سبب أو علاقة بالعوامل المحيطة.',
+            'تتوقف جميع الجسيمات عن الحركة وتختفي الطاقة من النظام.',
+            'تعتمد النتيجة على التخمين ولا تحتاج إلى ملاحظة أو دليل.'
+        ];
+        const stems = [
+            `أي عبارة تلخص الفكرة العلمية الأساسية في ${lesson.title}؟`,
+            `أي تفسير يتفق مع شرح ${lesson.title}؟`,
+            `إذا طُلب منك اختيار وصف صحيح لـ ${lesson.title}، فأي خيار تختار؟`,
+            `أي استنتاج يمكن دعمه وفق المفاهيم الواردة في ${lesson.title}؟`,
+            `أي عبارة تساعد على تصحيح فهم شائع حول ${lesson.title}؟`,
+            `أي وصف يربط السبب بالنتيجة في موضوع ${lesson.title}؟`,
+            `ما الفكرة التي ينبغي تذكرها عند تطبيق ${lesson.title}؟`
+        ];
+        return stems.map((q, i) => {
+            const opts = [...distractors];
+            const at = i % 4;
+            opts.splice(at, 0, correct);
+            return { q, opts, ans: at, exp: `الإجابة الصحيحة تلخص المفهوم: ${correct}` };
+        });
+    }
+
+    function createDefaultData() {
+        const lessons = curriculumLessons.map((lesson, index) => ({
+            id: 1000 + index, category: 'curriculum', title: lesson.title,
+            chapter: lesson.chapter, chapterTitle: lesson.chapterTitle,
+            desc: `من ${lesson.chapterTitle} — شرح مبسط وأسئلة تدريبية.`,
+            explanation: lesson.explanation, questions: [...lesson.questions, ...buildSupplementalLessonQuestions(lesson)]
+        }));
+        lessons.push({ id: 1901, category:'activities', title:'نشاط موهبة: تحديات التفكير العلمي',
+            desc:'أسئلة إثرائية تتطلب التحليل والاستنتاج وتطبيق المفاهيم العلمية. هذا النشاط أسئلة فقط.',
+            questions: mawhibaQuestions });
+        lessons.push({ id: 1902, category:'activities', title:'نشاط إثرائي: كيف تنتقل الطاقة؟',
+            desc:'تدريب على انتقال الطاقة وتحولاتها.', questions: energyQuestions.map(q => ({ ...q, opts: [...q.opts] })) });
+        lessons.push({ id: 201, category:'nafes', title:'تدريب نافس: مهارات الاستقصاء والتحليل العلمي',
+            desc:'تدريب على تحليل البيانات والاستنتاج وتطبيق المفاهيم.',
+            questions: energyQuestions.slice(0,10).map(q => ({ ...q, opts: [...q.opts] })) });
+        return { lessons, students: [], history: [], curriculumVersion: 3 };
+    }
+
+    function loadInitialData() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return createDefaultData();
+            const parsed = JSON.parse(raw);
+            if (!parsed || !Array.isArray(parsed.lessons)) return createDefaultData();
+            if (!Array.isArray(parsed.students)) parsed.students = [];
+            if (!Array.isArray(parsed.history)) parsed.history = [];
+            if ((parsed.curriculumVersion || 0) < 3) {
+                const fresh = createDefaultData();
+                const otherLessons = parsed.lessons.filter(l => l.category !== 'curriculum' && !(l.category === 'activities' && String(l.title || '').includes('نشاط موهبة')));
+                parsed.lessons = [...fresh.lessons.filter(l => l.category === 'curriculum'), ...otherLessons, ...fresh.lessons.filter(l => l.category === 'activities' && String(l.title || '').includes('نشاط موهبة'))];
+                parsed.curriculumVersion = 3;
+            }
+            return parsed;
+        } catch (e) {
+            return createDefaultData();
+        }
+    }
+
+    let appData = loadInitialData();
+    let currentUser = null;
+    try { currentUser = JSON.parse(localStorage.getItem(USER_KEY)) || null; } catch (e) { currentUser = null; }
+    let isTeacher = false;
+    let currentCategory = 'home';
+
+    function saveData() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); } catch (e) {}
+        updateStats();
+    }
+
+    function updateStats() {
+        document.getElementById('statChapters').innerText = appData.lessons.filter(l => l.category === 'curriculum').length;
+        document.getElementById('statActivities').innerText = appData.lessons.filter(l => l.category === 'activities').length;
+        document.getElementById('statNafes').innerText = appData.lessons.filter(l => l.category === 'nafes').length;
+        const totalQ = appData.lessons.reduce((sum, l) => sum + (l.questions ? l.questions.length : 0), 0);
+        document.getElementById('statQuestions').innerText = totalQ;
+    }
+
+    window.onload = () => {
+        saveData();
+        if (currentUser) {
+            document.getElementById('loginModal').classList.add('hidden');
+            updateUserHeader();
+        }
+    };
+
+    function browseAsGuest() {
+        currentUser = { name: 'زائر', code: 'GUEST', points: 0 };
+        isTeacher = false;
+        document.getElementById('loginModal').classList.add('hidden');
+        document.getElementById('adminBar').classList.add('hidden');
+        updateUserHeader();
+    }
+
+    function closeLoginAndOpenAdmin() {
+        document.getElementById('loginModal').classList.add('hidden');
+        openTeacherModal();
+    }
+
+    function loginStudent() {
+        const code = document.getElementById('studentCodeInput').value.trim();
+        const name = document.getElementById('studentNameInput').value.trim();
+        if (!code) return alert('يرجى إدخال الكود.');
+
+        let student = appData.students.find(s => s.code === code);
+        if (!student) {
+            if (!name) return alert('يرجى إدخال الاسم لتسجيل الكود الجديد.');
+            student = { code, name, points: 0 };
+            appData.students.push(student);
+            saveData();
+        }
+        currentUser = student;
+        isTeacher = false;
+        try { localStorage.setItem(USER_KEY, JSON.stringify(currentUser)); } catch (e) {}
+        document.getElementById('loginModal').classList.add('hidden');
+        document.getElementById('adminBar').classList.add('hidden');
+        updateUserHeader();
+    }
+
+    function openTeacherModal() {
+        document.getElementById('teacherPassInput').value = '';
+        document.getElementById('teacherModal').classList.remove('hidden');
+    }
+    function closeTeacherModal() { document.getElementById('teacherModal').classList.add('hidden'); }
+
+    function loginTeacher() {
+        const pass = document.getElementById('teacherPassInput').value.trim();
+        if (pass === ADMIN_KEY) {
+            isTeacher = true;
+            currentUser = { name: 'وضع الإدارة', code: 'ADMIN', points: 0 };
+            closeTeacherModal();
+            document.getElementById('loginModal').classList.add('hidden');
+            document.getElementById('adminBar').classList.remove('hidden');
+            updateUserHeader();
+            if (currentCategory === 'curriculum' || currentCategory === 'activities' || currentCategory === 'nafes') renderLessons();
+        } else {
+            alert('الرمز غير صحيح.');
+        }
+    }
+
+    function logout() {
+        try { localStorage.removeItem(USER_KEY); } catch (e) {}
+        isTeacher = false;
+        currentUser = null;
+        document.getElementById('adminBar').classList.add('hidden');
+        document.getElementById('loginModal').classList.remove('hidden');
+    }
+
+    function updateUserHeader() {
+        if (!currentUser) return;
+        document.getElementById('userDisplay').innerText = isTeacher
+            ? currentUser.name
+            : (currentUser.code === 'GUEST' ? 'زائر' : currentUser.name + ' (' + currentUser.code + ')');
+        document.getElementById('pointsDisplay').innerText = (currentUser.points || 0) + ' نقطة';
+        document.getElementById('pointsDisplay').style.display = (isTeacher || currentUser.code === 'GUEST') ? 'none' : 'inline-block';
+    }
+
+    function showTab(tab, btn) {
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+
+        ['tab-home', 'tab-content', 'tab-challenge', 'tab-glossary', 'tab-review', 'tab-lab', 'tab-progress', 'tab-leaderboard', 'tab-periodic'].forEach(id => {
+            document.getElementById(id).classList.add('hidden');
+        });
+
+        currentCategory = tab;
+        if (tab === 'home') {
+            updateStats();
+            document.getElementById('tab-home').classList.remove('hidden');
+        } else if (tab === 'leaderboard') {
+            document.getElementById('tab-leaderboard').classList.remove('hidden');
+            renderLeaderboard();
+        } else if (tab === 'challenge') {
+            document.getElementById('tab-challenge').classList.remove('hidden');
+            if (!document.getElementById('challengeBox').innerHTML.trim()) buildDailyChallenge();
+        } else if (tab === 'glossary') {
+            document.getElementById('tab-glossary').classList.remove('hidden');
+            renderGlossary();
+        } else if (tab === 'periodic') {
+            document.getElementById('tab-periodic').classList.remove('hidden');
+            renderPeriodicTable();
+        } else if (tab === 'review') {
+            document.getElementById('tab-review').classList.remove('hidden');
+        } else if (tab === 'lab') {
+            document.getElementById('tab-lab').classList.remove('hidden');
+        } else if (tab === 'progress') {
+            document.getElementById('tab-progress').classList.remove('hidden');
+            renderProgress();
+        } else {
+            document.getElementById('tab-content').classList.remove('hidden');
+            const titles = { curriculum: 'فصول المنهج الدراسي', activities: 'النشاطات الإثرائية', nafes: 'تدريبات نافس' };
+            document.getElementById('sectionTitle').innerText = titles[tab];
+            document.getElementById('addLessonBtn').classList.toggle('hidden', !isTeacher);
+            renderLessons();
+        }
+    }
+
+
+    const periodicElements = `H|هيدروجين|nonmetal,He|هيليوم|noble,Li|ليثيوم|alkali,Be|بيريليوم|alkaline,B|بورون|metalloid,C|كربون|nonmetal,N|نيتروجين|nonmetal,O|أكسجين|nonmetal,F|فلور|halogen,Ne|نيون|noble,Na|صوديوم|alkali,Mg|مغنيسيوم|alkaline,Al|ألومنيوم|post,Si|سيليكون|metalloid,P|فوسفور|nonmetal,S|كبريت|nonmetal,Cl|كلور|halogen,Ar|أرجون|noble,K|بوتاسيوم|alkali,Ca|كالسيوم|alkaline,Sc|سكانديوم|transition,Ti|تيتانيوم|transition,V|فاناديوم|transition,Cr|كروم|transition,Mn|منغنيز|transition,Fe|حديد|transition,Co|كوبالت|transition,Ni|نيكل|transition,Cu|نحاس|transition,Zn|زنك|transition,Ga|غاليوم|post,Ge|جرمانيوم|metalloid,As|زرنيخ|metalloid,Se|سيلينيوم|nonmetal,Br|بروم|halogen,Kr|كريبتون|noble,Rb|روبيديوم|alkali,Sr|سترونشيوم|alkaline,Y|إيتريوم|transition,Zr|زركونيوم|transition,Nb|نيوبيوم|transition,Mo|موليبدينوم|transition,Tc|تكنيتيوم|transition,Ru|روثينيوم|transition,Rh|روديوم|transition,Pd|بلاديوم|transition,Ag|فضة|transition,Cd|كادميوم|transition,In|إنديوم|post,Sn|قصدير|post,Sb|أنتيمون|metalloid,Te|تيلوريوم|metalloid,I|يود|halogen,Xe|زينون|noble,Cs|سيزيوم|alkali,Ba|باريوم|alkaline,La|لانثانوم|lanthanide,Ce|سيريوم|lanthanide,Pr|براسيوديميوم|lanthanide,Nd|نيوديميوم|lanthanide,Pm|بروميثيوم|lanthanide,Sm|ساماريوم|lanthanide,Eu|يوروبيوم|lanthanide,Gd|غادولينيوم|lanthanide,Tb|تيربيوم|lanthanide,Dy|ديسبروسيوم|lanthanide,Ho|هولميوم|lanthanide,Er|إربيوم|lanthanide,Tm|ثوليوم|lanthanide,Yb|إيتربيوم|lanthanide,Lu|لوتيتيوم|lanthanide,Hf|هافنيوم|transition,Ta|تانتالوم|transition,W|تنغستن|transition,Re|رينيوم|transition,Os|أوزميوم|transition,Ir|إيريديوم|transition,Pt|بلاتين|transition,Au|ذهب|transition,Hg|زئبق|transition,Tl|ثاليوم|post,Pb|رصاص|post,Bi|بزموت|post,Po|بولونيوم|post,At|أستاتين|halogen,Rn|رادون|noble,Fr|فرانسيوم|alkali,Ra|راديوم|alkaline,Ac|أكتينيوم|actinide,Th|ثوريوم|actinide,Pa|بروتكتينيوم|actinide,U|يورانيوم|actinide,Np|نبتونيوم|actinide,Pu|بلوتونيوم|actinide,Am|أمريسيوم|actinide,Cm|كوريوم|actinide,Bk|بركيليوم|actinide,Cf|كاليفورنيوم|actinide,Es|أينشتاينيوم|actinide,Fm|فيرميوم|actinide,Md|مندليفيوم|actinide,No|نوبليوم|actinide,Lr|لورنسيوم|actinide,Rf|رذرفورديوم|transition,Db|دوبنيوم|transition,Sg|سيبورغيوم|transition,Bh|بوريوم|transition,Hs|هاسيوم|transition,Mt|مايتنريوم|unknown,Ds|دارمشتاتيوم|unknown,Rg|رونتجينيوم|unknown,Cn|كوبرنيسيوم|transition,Nh|نيهونيوم|unknown,Fl|فليروفيوم|unknown,Mc|موسكوفيوم|unknown,Lv|ليفرموريوم|unknown,Ts|تينيسين|halogen,Og|أوغانيسون|noble`;
+    const elementNames = periodicElements.split(',').map((item, i) => { const [symbol, name, category] = item.split('|'); return { number:i+1, symbol, name, category, mass:'—' }; });
+    let selectedElement = null;
+    function renderPeriodicTable() {
+        const q = (document.getElementById('elementSearch')?.value || '').trim().toLowerCase();
+        const grid = document.getElementById('periodicGrid');
+        if (!grid) return;
+        const filtered = elementNames.filter(e => !q || e.name.toLowerCase().includes(q) || e.symbol.toLowerCase().includes(q) || String(e.number) === q);
+        grid.innerHTML = filtered.map(e => `<button class="element-tile cat-${e.category}" onclick="openElementInfo(${e.number})" title="${e.name}"><span class="anum">${e.number}</span><span class="sym">${e.symbol}</span><span class="ename">${e.name}</span></button>`).join('') || '<p style="grid-column:1/-1;text-align:center;color:var(--muted)">لا توجد عناصر مطابقة.</p>';
+    }
+    function openElementInfo(number) {
+        const e = elementNames[number-1]; if (!e) return; selectedElement = e;
+        document.getElementById('elementModalTitle').textContent = e.name;
+        document.getElementById('elementModalSubtitle').textContent = `العنصر رقم ${e.number} في الجدول الدوري`;
+        document.getElementById('elementModalSymbol').textContent = e.symbol;
+        document.getElementById('elementQuickInfo').innerHTML = `<div class="lab-box"><b>العدد الذري</b><p>${e.number}</p></div><div class="lab-box"><b>الرمز الكيميائي</b><p>${e.symbol}</p></div><div class="lab-box"><b>التصنيف</b><p>${categoryArabic(e.category)}</p></div><div class="lab-box"><b>دلالة الرمز</b><p>اختصار عالمي لاسم العنصر، ويتكون من حرف أو حرفين.</p></div>`;
+        document.getElementById('elementDeepInfo').classList.add('hidden');
+        document.getElementById('elementInfoModal').classList.remove('hidden');
+    }
+    function categoryArabic(c) { return ({alkali:'فلز قلوي',alkaline:'فلز قلوي ترابي',transition:'فلز انتقالي',post:'فلز بعد انتقالي',metalloid:'شبه فلز',nonmetal:'لافلز',halogen:'هالوجين',noble:'غاز نبيل',lanthanide:'لانثانيد',actinide:'أكتينيد',unknown:'تصنيف غير شائع'})[c] || 'عنصر كيميائي'; }
+    function closeElementInfo() { document.getElementById('elementInfoModal').classList.add('hidden'); }
+    async function loadDeepElementInfo() {
+        if (!selectedElement) return;
+        const box = document.getElementById('elementDeepInfo'); box.classList.remove('hidden'); box.innerHTML = '<p>جارٍ جلب ملخص موسوعي...</p>';
+        const title = encodeURIComponent(selectedElement.name);
+        try {
+            const response = await fetch(`https://ar.wikipedia.org/api/rest_v1/page/summary/${title}`, {headers:{'accept':'application/json'}});
+            if (!response.ok) throw new Error('no summary');
+            const data = await response.json();
+            const extract = data.extract || 'لا يتوفر ملخص عربي لهذا العنصر حاليًا.';
+            const link = data.content_urls?.desktop?.page || `https://ar.wikipedia.org/wiki/${title}`;
+            box.innerHTML = `<h3 style="margin-top:0;color:#0c4a6e">معلومات أعمق عن ${selectedElement.name}</h3><p>${escapeHtml(extract)}</p><p style="font-size:.85rem;color:var(--muted)">المصدر: ويكيبيديا العربية</p><a class="btn btn-outline btn-sm" href="${link}" target="_blank" rel="noopener">فتح مقالة ويكيبيديا في تبويب جديد</a>`;
+        } catch (err) {
+            box.innerHTML = `<h3 style="margin-top:0">تعذّر تحميل الملخص الآن</h3><p>تحقق من اتصال الإنترنت، أو اقرأ المقالة داخل ويكيبيديا.</p><a class="btn btn-outline btn-sm" href="https://ar.wikipedia.org/wiki/${title}" target="_blank" rel="noopener">فتح مقالة ويكيبيديا</a>`;
+        }
+    }
+
+    function renderGlossary() {
+        const q = (document.getElementById('glossarySearch')?.value || '').trim().toLowerCase();
+        const box = document.getElementById('glossaryList');
+        const items = glossaryItems.filter(g =>
+            !q || g.term.toLowerCase().includes(q) || g.symbol.toLowerCase().includes(q) || g.unit.toLowerCase().includes(q) || g.desc.toLowerCase().includes(q)
+        );
+        box.innerHTML = items.map(g => `
+            <div class="lab-box">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                    <h4 style="margin:0;">${escapeHtml(g.term)}</h4>
+                    <span class="badge-q">${escapeHtml(g.unit)}</span>
+                </div>
+                <p style="margin:6px 0 6px; font-weight:700; color:var(--primary);">الرمز: ${escapeHtml(g.symbol)}</p>
+                <p style="margin:0; font-size:0.92rem; color:var(--muted);">${escapeHtml(g.desc)}</p>
+            </div>
+        `).join('') || `<p style="color:var(--muted);">لا توجد مصطلحات مطابقة.</p>`;
+    }
+
+    function renderProgress() {
+        const code = (!isTeacher && currentUser && currentUser.code !== 'GUEST') ? currentUser.code : null;
+        const rows = code ? appData.history.filter(h => h.code === code) : [];
+        const totalTests = rows.length;
+        const avgPct = totalTests ? Math.round(rows.reduce((s, r) => s + r.pct, 0) / totalTests) : 0;
+        const totalPts = currentUser && !isTeacher && currentUser.code !== 'GUEST' ? (currentUser.points || 0) : 0;
+
+        document.getElementById('progressSummary').innerHTML = `
+            <div class="stat-box"><div class="stat-num">${totalTests}</div><div style="color:var(--muted);">اختبارات مكتملة</div></div>
+            <div class="stat-box"><div class="stat-num">${avgPct}%</div><div style="color:var(--muted);">متوسط الإتقان</div></div>
+            <div class="stat-box"><div class="stat-num">${totalPts}</div><div style="color:var(--muted);">إجمالي النقاط</div></div>
+        `;
+
+        const tbody = document.getElementById('progressBody');
+        if (!code) {
+            tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--muted);">سجّل الدخول بكود طالب لعرض سجلك الشخصي وحفظ اختباراتك.</td></tr>`;
+            return;
+        }
+        if (!rows.length) {
+            tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--muted);">لم تكمل أي اختبار بعد.</td></tr>`;
+            return;
+        }
+        tbody.innerHTML = rows.slice().reverse().map(r => `
+            <tr>
+                <td>${escapeHtml(r.title)}</td>
+                <td>${r.score} / ${r.total}</td>
+                <td>${r.pct}%</td>
+                <td><strong style="color:var(--secondary);">+${r.points} نقطة</strong></td>
+            </tr>
+        `).join('');
+    }
+
+    function renderLessons() {
+        const list = document.getElementById('lessonsList');
+        list.innerHTML = '';
+        const query = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+        const filtered = appData.lessons.filter(l =>
+            l.category === currentCategory &&
+            (!query || l.title.toLowerCase().includes(query) || l.desc.toLowerCase().includes(query) || (l.chapterTitle || '').toLowerCase().includes(query))
+        );
+        if (!filtered.length) {
+            list.innerHTML = `<div class="card" style="text-align:center; color:var(--muted);">لا توجد عناصر مطابقة في هذا القسم.</div>`;
+            return;
+        }
+        let lastChapter = null;
+        filtered.forEach(lesson => {
+            if (currentCategory === 'curriculum' && lesson.chapterTitle && lesson.chapterTitle !== lastChapter) {
+                lastChapter = lesson.chapterTitle;
+                const heading = document.createElement('div');
+                heading.style.cssText = 'margin:24px 0 10px;padding:12px 16px;border-right:5px solid #0ea5e9;background:#e0f2fe;border-radius:12px;color:#075985;font-weight:800;font-size:1.08rem;';
+                heading.textContent = lesson.chapterTitle;
+                list.appendChild(heading);
+            }
+            const qCount = lesson.questions ? lesson.questions.length : 0;
+            const div = document.createElement('div');
+            div.className = 'card';
+            div.innerHTML = `
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
+                    <div>
+                        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                            <h3 style="margin:0; color:#0c4a6e;">${escapeHtml(lesson.title)}</h3>
+                            <span class="${qCount ? 'badge-q' : 'badge-empty'}">${qCount} سؤال</span>
+                        </div>
+                        <p style="color:var(--muted); margin:8px 0 0;">${escapeHtml(lesson.desc)}</p>
+                    </div>
+                    ${isTeacher ? `<div style="display:flex; gap:8px;"><button class="btn btn-sm btn-outline" onclick="toggleEditLesson(${lesson.id})">تعديل</button><button class="btn btn-sm btn-danger" onclick="deleteLesson(${lesson.id})">حذف</button></div>` : ''}
+                </div>
+                ${lesson.explanation ? `<div style="margin-top:16px;padding:16px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;"><h4 style="margin:0 0 8px;color:#075985;">📘 شرح الدرس</h4><p style="margin:0;line-height:1.95;white-space:normal;">${escapeHtml(lesson.explanation)}</p></div>` : ''}
+                <div id="editLesson-${lesson.id}" class="hidden" style="margin-top:14px; padding-top:14px; border-top:1px dashed var(--border);">
+                    <input type="text" id="editTitle-${lesson.id}" value="${escapeAttr(lesson.title)}"><textarea id="editDesc-${lesson.id}" rows="2">${escapeHtml(lesson.desc)}</textarea>
+                    <button class="btn btn-sm btn-success" onclick="saveEditLesson(${lesson.id})">حفظ التعديل</button>
+                </div>
+                <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                    <button class="btn" onclick="startQuiz(${lesson.id}, false)">حل أسئلة الدرس</button>
+                    ${qCount > 1 ? `<button class="btn btn-outline" onclick="startQuiz(${lesson.id}, true)">ترتيب عشوائي</button>` : ''}
+                    ${isTeacher ? `<button class="btn btn-outline" onclick="toggleAddQ(${lesson.id})">+ إضافة سؤال</button>` : ''}
+                </div>
+                <div id="addQ-${lesson.id}" class="hidden" style="margin-top:16px; padding-top:16px; border-top:1px solid #e2e8f0;">
+                    <h4 style="margin-top:0;">إضافة سؤال جديد</h4><input type="text" id="qText-${lesson.id}" placeholder="نص السؤال">
+                    <input type="text" id="opt0-${lesson.id}" placeholder="الخيار الأول"><input type="text" id="opt1-${lesson.id}" placeholder="الخيار الثاني"><input type="text" id="opt2-${lesson.id}" placeholder="الخيار الثالث"><input type="text" id="opt3-${lesson.id}" placeholder="الخيار الرابع">
+                    <select id="ans-${lesson.id}"><option value="0">الإجابة الصحيحة: الخيار الأول</option><option value="1">الإجابة الصحيحة: الخيار الثاني</option><option value="2">الإجابة الصحيحة: الخيار الثالث</option><option value="3">الإجابة الصحيحة: الخيار الرابع</option></select>
+                    <input type="text" id="exp-${lesson.id}" placeholder="التغذية الراجعة (شرح الإجابة بعد الحل)"><button class="btn btn-success" onclick="saveQuestion(${lesson.id})">حفظ السؤال</button>
+                </div>
+                <div id="quizBox-${lesson.id}" class="hidden" style="margin-top:20px; padding-top:16px; border-top:2px solid var(--primary-mid);"></div>`;
+            list.appendChild(div);
+        });
+    }
+
+    function escapeHtml(str) { return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+    function escapeAttr(str) { return escapeHtml(str).replace(/"/g, '&quot;'); }
+
+    function toggleEditLesson(id) { document.getElementById(`editLesson-${id}`).classList.toggle('hidden'); }
+    function saveEditLesson(id) {
+        const title = document.getElementById(`editTitle-${id}`).value.trim();
+        const desc = document.getElementById(`editDesc-${id}`).value.trim();
+        if (!title) return alert('يرجى إدخال العنوان.');
+        const lesson = appData.lessons.find(l => l.id === id);
+        if (lesson) { lesson.title = title; lesson.desc = desc; saveData(); renderLessons(); }
+    }
+
+    function toggleAddLessonForm() { document.getElementById('addLessonForm').classList.toggle('hidden'); }
+    function saveNewLesson() {
+        const title = document.getElementById('newLessonTitle').value.trim();
+        const desc = document.getElementById('newLessonDesc').value.trim();
+        if (!title) return alert('يرجى إدخال العنوان.');
+        appData.lessons.push({ id: Date.now(), category: currentCategory, title, desc, questions: [] });
+        saveData();
+        document.getElementById('newLessonTitle').value = '';
+        document.getElementById('newLessonDesc').value = '';
+        toggleAddLessonForm();
+        renderLessons();
+    }
+
+    function deleteLesson(id) {
+        if (!confirm('تأكيد الحذف؟')) return;
+        appData.lessons = appData.lessons.filter(l => l.id !== id);
+        saveData();
+        renderLessons();
+    }
+
+    function toggleAddQ(id) { document.getElementById(`addQ-${id}`).classList.toggle('hidden'); }
+    function saveQuestion(lessonId) {
+        const q = document.getElementById(`qText-${lessonId}`).value.trim();
+        const opts = [0,1,2,3].map(i => document.getElementById(`opt${i}-${lessonId}`).value.trim());
+        const ans = parseInt(document.getElementById(`ans-${lessonId}`).value);
+        const exp = document.getElementById(`exp-${lessonId}`).value.trim() || 'توضيح مرتبط بمفهوم السؤال.';
+
+        if (!q || opts.some(o => !o)) return alert('يرجى تعبئة السؤال والخيارات الأربعة.');
+        const lesson = appData.lessons.find(l => l.id === lessonId);
+        lesson.questions.push({ q, opts, ans, exp });
+        saveData();
+        document.getElementById(`qText-${lessonId}`).value = '';
+        [0,1,2,3].forEach(i => { document.getElementById(`opt${i}-${lessonId}`).value = ''; });
+        document.getElementById(`exp-${lessonId}`).value = '';
+        renderLessons();
+    }
+
+    const activeQuizzes = {};
+
+    function renderQuizItems(prefix, items, submitFnName) {
+        let html = '';
+        items.forEach((item, idx) => {
+            html += `<div style="margin-bottom:18px; padding-bottom:12px; border-bottom:1px solid #f1f5f9;">
+                <p style="font-weight:700; margin-bottom:6px;">${idx + 1}. ${escapeHtml(item.q)}</p>
+                ${item.opts.map((opt, oIdx) => `
+                    <label class="option-label" id="lbl-${prefix}-${idx}-${oIdx}">
+                        <input type="radio" name="q-${prefix}-${idx}" value="${oIdx}"> ${escapeHtml(opt)}
+                    </label>
+                `).join('')}
+                <div id="fb-${prefix}-${idx}" class="feedback-box hidden"></div>
+            </div>`;
+        });
+        html += `<button class="btn btn-success" id="submitBtn-${prefix}" onclick="${submitFnName}('${prefix}')">إنهاء الاختبار وعرض النتيجة</button>
+                 <div id="result-${prefix}" style="margin-top:15px; font-size:1.1rem; font-weight:800;"></div>`;
+        return html;
+    }
+
+    function evaluateQuizItems(prefix, items, quizLabel) {
+        let score = 0;
+        items.forEach((item, idx) => {
+            const selected = document.querySelector(`input[name="q-${prefix}-${idx}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+
+            document.getElementById(`lbl-${prefix}-${idx}-${item.ans}`).classList.add('correct-ans');
+            if (userAns === item.ans) {
+                score++;
+            } else if (userAns !== -1) {
+                document.getElementById(`lbl-${prefix}-${idx}-${userAns}`).classList.add('wrong-ans');
+            }
+
+            const fb = document.getElementById(`fb-${prefix}-${idx}`);
+            fb.classList.remove('hidden');
+            fb.innerHTML = `<strong>التغذية الراجعة:</strong> ${escapeHtml(item.exp)}`;
+        });
+
+        document.getElementById(`submitBtn-${prefix}`).disabled = true;
+        const pct = Math.round((score / items.length) * 100);
+        const pointsEarned = score * 5;
+        const canSavePoints = !isTeacher && currentUser && currentUser.code !== 'GUEST';
+
+        document.getElementById(`result-${prefix}`).innerHTML = canSavePoints
+            ? `النتيجة: ${score} من ${items.length} (${pct}%) — (+${pointsEarned} نقطة)`
+            : `النتيجة: ${score} من ${items.length} (${pct}%)`;
+
+        if (canSavePoints) {
+            currentUser.points = (currentUser.points || 0) + pointsEarned;
+            const stIndex = appData.students.findIndex(s => s.code === currentUser.code);
+            if (stIndex !== -1) appData.students[stIndex].points = currentUser.points;
+            appData.history.push({ code: currentUser.code, title: quizLabel, score, total: items.length, pct, points: pointsEarned });
+            try { localStorage.setItem(USER_KEY, JSON.stringify(currentUser)); } catch (e) {}
+            saveData();
+            updateUserHeader();
+        }
+    }
+
+    function startQuiz(lessonId, shuffle) {
+        const lesson = appData.lessons.find(l => l.id === lessonId);
+        if (!lesson.questions.length) return alert('لا توجد أسئلة مضافة في هذا القسم بعد.');
+
+        let prepared = lesson.questions.map(item => ({ q: item.q, opts: [...item.opts], ans: item.ans, exp: item.exp }));
+        if (shuffle) prepared.sort(() => Math.random() - 0.5);
+
+        const prefix = `L-${lessonId}`;
+        activeQuizzes[prefix] = { items: prepared, title: lesson.title };
+        const box = document.getElementById(`quizBox-${lessonId}`);
+        box.classList.remove('hidden');
+        box.innerHTML = `<h3 style="margin-top:0; color:#0c4a6e;">${escapeHtml(lesson.title)} (${prepared.length} أسئلة)</h3>` +
+            renderQuizItems(prefix, prepared, 'submitLessonQuiz');
+    }
+
+    function submitLessonQuiz(prefix) {
+        const qObj = activeQuizzes[prefix];
+        if (qObj) evaluateQuizItems(prefix, qObj.items, qObj.title);
+    }
+
+    function buildDailyChallenge() {
+        const allQ = [];
+        appData.lessons.forEach(l => {
+            if (Array.isArray(l.questions)) {
+                l.questions.forEach(q => allQ.push({ q: q.q, opts: [...q.opts], ans: q.ans, exp: q.exp }));
+            }
+        });
+        const shuffled = allQ.sort(() => Math.random() - 0.5).slice(0, 10);
+        const prefix = 'CHALLENGE';
+        activeQuizzes[prefix] = { items: shuffled, title: 'تحدي اليوم' };
+        document.getElementById('challengeBox').innerHTML = renderQuizItems(prefix, shuffled, 'submitChallengeQuiz');
+    }
+
+    function submitChallengeQuiz(prefix) {
+        const qObj = activeQuizzes[prefix];
+        if (qObj) evaluateQuizItems(prefix, qObj.items, qObj.title);
+    }
+
+    function showCalcResult(id, text) {
+        const el = document.getElementById(id);
+        el.classList.remove('hidden');
+        el.innerText = text;
+    }
+
+    function calcSpeed() {
+        const d = parseFloat(document.getElementById('distInput').value);
+        const t = parseFloat(document.getElementById('timeInput').value);
+        if (isNaN(d) || isNaN(t) || t <= 0) return alert('أدخل مسافة صحيحة وزمناً أكبر من الصفر.');
+        showCalcResult('speedResult', `السرعة المتوسطة = ${(d / t).toFixed(2)} م/ث`);
+    }
+
+    function calcDensity() {
+        const m = parseFloat(document.getElementById('massInput').value);
+        const v = parseFloat(document.getElementById('volInput').value);
+        if (isNaN(m) || isNaN(v) || v <= 0) return alert('أدخل كتلة صحيحة وحجماً أكبر من الصفر.');
+        showCalcResult('densityResult', `الكثافة = ${(m / v).toFixed(2)} جم/سم³`);
+    }
+
+    function calcMomentum() {
+        const m = parseFloat(document.getElementById('momMassInput').value);
+        const v = parseFloat(document.getElementById('momVelInput').value);
+        if (isNaN(m) || isNaN(v)) return alert('أدخل الكتلة والسرعة بشكل صحيح.');
+        showCalcResult('momentumResult', `الزخم الخطي = ${(m * v).toFixed(2)} كجم·م/ث`);
+    }
+
+    function calcForce() {
+        const m = parseFloat(document.getElementById('forceMassInput').value);
+        const a = parseFloat(document.getElementById('forceAccInput').value);
+        if (isNaN(m) || isNaN(a)) return alert('أدخل الكتلة والتسارع بشكل صحيح.');
+        showCalcResult('forceResult', `القوة المحصلة = ${(m * a).toFixed(2)} نيوتن`);
+    }
+
+    function calcWeight() {
+        const m = parseFloat(document.getElementById('weightMassInput').value);
+        const g = parseFloat(document.getElementById('gravityInput').value);
+        if (isNaN(m) || isNaN(g)) return alert('أدخل الكتلة وتسارع الجاذبية بشكل صحيح.');
+        showCalcResult('weightResult', `الوزن = ${(m * g).toFixed(2)} نيوتن`);
+    }
+
+    function calcVoltage() {
+        const i = parseFloat(document.getElementById('ohmCurrInput').value);
+        const r = parseFloat(document.getElementById('ohmResInput').value);
+        if (isNaN(i) || isNaN(r)) return alert('أدخل التيار والمقاومة بشكل صحيح.');
+        showCalcResult('voltageResult', `فرق الجهد = ${(i * r).toFixed(2)} فولت`);
+    }
+
+    function calcPower() {
+        const v = parseFloat(document.getElementById('powVoltInput').value);
+        const i = parseFloat(document.getElementById('powCurrInput').value);
+        if (isNaN(v) || isNaN(i)) return alert('أدخل الجهد والتيار بشكل صحيح.');
+        showCalcResult('powerResult', `القدرة الكهربائية = ${(v * i).toFixed(2)} واط`);
+    }
+
+    function renderLeaderboard() {
+        const tbody = document.getElementById('leaderboardBody');
+        tbody.innerHTML = '';
+        const sorted = [...appData.students].sort((a, b) => b.points - a.points);
+        if (!sorted.length) {
+            tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--muted);">لا توجد نقاط مسجلة بعد.</td></tr>`;
+            return;
+        }
+        sorted.forEach((st, i) => {
+            tbody.innerHTML += `<tr>
+                <td><strong>${i + 1}</strong></td>
+                <td>${escapeHtml(st.name)}</td>
+                <td>${escapeHtml(st.code)}</td>
+                <td><strong style="color:var(--secondary);">${st.points} نقطة</strong></td>
+            </tr>`;
+        });
+    }
+
+    function exportBackup() {
+        const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'science-platform-backup.json';
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+
+    function importBackup(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+            try {
+                const imported = JSON.parse(reader.result);
+                if (!imported || !Array.isArray(imported.lessons)) return alert('ملف النسخة الاحتياطية غير صالح.');
+                appData = {
+                    lessons: imported.lessons,
+                    students: Array.isArray(imported.students) ? imported.students : [],
+                    history: Array.isArray(imported.history) ? imported.history : []
+                };
+                saveData();
+                if (currentCategory === 'curriculum' || currentCategory === 'activities' || currentCategory === 'nafes') renderLessons();
+                if (currentCategory === 'leaderboard') renderLeaderboard();
+                alert('تم استيراد البيانات بنجاح.');
+            } catch (e) {
+                alert('تعذر قراءة ملف النسخة الاحتياطية.');
+            }
+        };
+        reader.readAsText(file);
+    }
+
+    function resetDefaultData() {
+        if (!confirm('هل تريد استعادة الفصول والأسئلة الافتراضية؟')) return;
+        appData = createDefaultData();
+        saveData();
+        if (currentCategory === 'curriculum' || currentCategory === 'activities' || currentCategory === 'nafes') renderLessons();
+        alert('تمت استعادة المحتوى الافتراضي.');
+    }
+</script>
+</body>
+</html>
